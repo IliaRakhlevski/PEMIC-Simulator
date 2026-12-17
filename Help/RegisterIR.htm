@@ -1,0 +1,53 @@
+<html dir="rtl">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>Register IR</title>
+<style>
+<!--
+span.GramE
+	{}
+-->
+</style>
+</head>
+
+<body>
+
+<p dir="ltr" align="left"><u><b><font size="4">Register IR</font></b></u></p>
+<p dir="ltr" align="left">&nbsp;</p>
+	<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	Length <span class="GramE">-&nbsp; 24</span> bits.&nbsp;</p>
+	<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	Values -&nbsp; assembly command with parameters.</p>
+	<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	Cannot be changed by user.</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	&nbsp;</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	<img border="0" src="RegIR.jpg" width="125" height="46"></p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	It is found in CPU.</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	Contains current executed command with parameters.</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	This register is divided into 3 part:</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	1)&nbsp; IR[AD] - 0...14 bits (right part in the picture)&nbsp; are address 
+	of parameter is used </p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	&nbsp;&nbsp;&nbsp;&nbsp; in executing of command. </p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	2)&nbsp; IR[IX] - 15th bit (middle part in the picture) is addressing mode:</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	&nbsp;&nbsp;&nbsp;&nbsp; 0 - direct addressing.</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	&nbsp;&nbsp;&nbsp;&nbsp; 1 - indirect addressing.</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	3)&nbsp; IR[opcode] - 16...23 bits (left part in the picture) is command.</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	&nbsp;</p>
+	
+</body>
+
+</html>

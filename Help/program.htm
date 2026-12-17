@@ -1,0 +1,62 @@
+<html dir="rtl">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>Assembly Program</title>
+</head>
+
+<body>
+
+<p dir="ltr" align="left"><u><b><font size="4" face="Arial">Assembly Program</font></b></u></p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><font face="Arial"><u><b>Format of&nbsp; program (see example below)</b>:</u></font></p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><font face="Arial">1)&nbsp; <u>First member</u> - start address of program.</font></p>
+<p dir="ltr" align="left"><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; The address of assembly line (command) which&nbsp; the 
+program </font> </p>
+<p dir="ltr" align="left"><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; starts its performing in. In example is address 99:
+</font>
+</p>
+<p dir="ltr" align="left"><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; 99&nbsp;&nbsp; LDA&nbsp;&nbsp; 97 - first assembly 
+line of the program.</font></p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><font face="Arial">2)&nbsp; <u>Second member</u> - number of assembly lines 
+(command and data) </font> </p>
+<p dir="ltr" align="left"><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; in program. In example: 6&nbsp; -&nbsp; 2 lines of data and 4 
+command lines .</font></p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><font face="Arial">3)&nbsp; <u>Assembly lines:</u></font></p>
+<p dir="ltr" align="left"><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; Each&nbsp; assembly lines begins with location - 
+address of main memory</font></p>
+<p dir="ltr" align="left"><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; which this command (data) is located at.</font></p>
+<p dir="ltr" align="left"><font face="Arial"><b>&nbsp;&nbsp;&nbsp;&nbsp; <u>Important!&nbsp; </u> </b><u>If two (or more) lines have 
+the same location it is not error. </u></font></p>
+<p dir="ltr" align="left"><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; <u>But the second (the last) will override the first 
+(the others)</u>.</font></p>
+<p dir="ltr" align="left"><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; Next member of assembly line is:</font></p>
+<p dir="ltr" align="left"><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; data - a number (values: <span class="GramE">from</span>&nbsp; 
+-8388608&nbsp; to&nbsp; 8388607).</font></p>
+<p dir="ltr" align="left"><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; command - a command with parameters (if they exist for 
+this command).</font></p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><font face="Arial">4)&nbsp; <u>Comments</u>:</font></p>
+<p dir="ltr" align="left"><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; You can add comments to your program. Each comment 
+begins with&nbsp; ';' .</font></p>
+<p dir="ltr" align="left"><font face="Arial">&nbsp;&nbsp;&nbsp; Comments must begin in new line. Assembly line and 
+comments cannot be</font></p>
+<p dir="ltr" align="left"><font face="Arial">&nbsp;&nbsp;&nbsp; located in the same line, for example:</font></p>
+<p dir="ltr" align="left"><font face="Arial">&nbsp;&nbsp;&nbsp; Next line will&nbsp; <u>not</u>&nbsp; be compiled:</font></p>
+<p dir="ltr" align="left"><font face="Arial">&nbsp;&nbsp;&nbsp; 100 ADD 1 2000&nbsp;&nbsp; ; adding value from address 
+2000 and value of register A</font></p>
+<p dir="ltr" align="left"><font face="Arial">&nbsp;&nbsp;&nbsp; Right format:</font></p>
+<p dir="ltr" align="left"><font face="Arial">&nbsp;&nbsp;&nbsp; ; adding value from address 2000 and value of register 
+A</font></p>
+<p dir="ltr" align="left"><font face="Arial">&nbsp;&nbsp; 100 ADD 1 2000</font></p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><font face="Arial"><u>Example:</u></font></p>
+<p align="left"><img border="0" src="prog.jpg" width="267" height="287"></p>
+
+</body>
+
+</html>

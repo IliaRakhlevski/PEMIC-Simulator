@@ -1,0 +1,254 @@
+<html dir="ltr">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>Overview of the Von Neumann Arch</title>
+</head>
+
+<body>
+
+<p>&nbsp;</p>
+<table cellPadding="5" width="100%" id="table1">
+	<tr>
+		<td style="vertical-align: top; text-align: left; ">
+		<blockquote>
+			<em style="color: #800000">Overview of the Von Neumann Architecture</em> 
+			<p>The PEMIC Computer architecture is based on Von Neumann 
+			Architecture. Here is short description of this architecture. </p>
+			<blockquote>
+				The Von Neumann Architecture is named after Dr. John Von 
+				Neumann. In 1946, he wrote a paper describing 
+				<p>the computer architecture that most computer are based on 
+				today. </p>
+				<p>His architecture has the following characteristics: </p>
+				<ul>
+					<li>four major subsystems 
+					<blockquote>
+						- memory unit <br>
+						- input/output unit <br>
+						- arithmetic-logic unit <br>
+						- control unit 
+					</blockquote>
+					</li>
+					<li>a stored program&nbsp; (instructions are stored as 
+					binary in the memory)</li>
+					<li>sequential execution&nbsp; (instructions are fetched 
+					from memory, decoded, and executed one at a time) </li>
+				</ul>
+			</blockquote>
+		</blockquote>
+		</td>
+	</tr>
+</table>
+<p>&nbsp;</p>
+<p><img border="0" src="vonn1.jpg" width="496" height="414"></p>
+<p>&nbsp;</p>
+<table cellPadding="5" width="100%" id="table2">
+	<tr>
+		<td style="vertical-align: top; text-align: left; ">
+		<blockquote>
+			<blockquote>
+				<p>Registers are high speed specialized memory in the CPU. </p>
+				<p>&nbsp;</p>
+			</blockquote>
+			<p><em style="color: #800000">Memory Unit</em> </p>
+			<blockquote>
+				Random access memories (RAM) are divided in to fixed size <cite>
+				cells</cite>. Each cell is identified using a unique <cite>
+				address</cite>. These address range from 0<p>&nbsp;to 2<sup>n</sup> 
+				- 1, where <cite>n</cite> is the number of bits in the address.
+				</p>
+				<p>The time it takes to fetch or store data is the same for all 
+				memory cells. </p>
+				<p>Read only memory (ROM) are the same as RAM except the store 
+				function is disabled. </p>
+				<p>The <cite>memory width</cite> is the size in bits of a cell.
+				</p>
+				<p>The <cite>address space</cite> or memory size is 2<sup>n</sup>, 
+				where <cite>n</cite> is the number of bits in the address. </p>
+				<p>To fetch data from the memory or store data to the memory, 
+				the CPU uses to registers. </p>
+				<p>The first register is the <cite>memory address register (MAR)</cite>. 
+				It is used by the CPU to store the address of the memory cell 
+				required. </p>
+				<p>The size of the MAR is equal to the number of bits in the 
+				address. </p>
+				<p>The second register is the <cite>memory data register (MDR)</cite>. 
+				It is used to either hold the data fetched from the memory for 
+				future use or to hold</p>
+				<p>the data to be stored to the memory. The size of the MDR is 
+				equal to size of one or more cells. </p>
+			</blockquote>
+		</blockquote>
+		</td>
+	</tr>
+</table>
+<p>&nbsp;</p>
+<p><img border="0" src="vonn2.jpg" width="840" height="511"></p>
+<p>&nbsp;</p>
+<table cellPadding="5" width="100%" id="table3">
+	<tr>
+		<td style="VERTICAL-ALIGN: top; TEXT-ALIGN: left">
+		<blockquote>
+			<blockquote>
+			
+				<p>Generally, memories are organized in two dimensions. 
+				Therefore, the memory addresses represent the row and column 
+				location of the memory cell. </p>
+				<p>These row and column locations are codes used by decoders to 
+				active the appropriate memory cell. </p>
+				<p>&nbsp;</p>
+				<p><cite style="COLOR: #800000">Memory Fetch</cite> </p>
+				<p>When the CPU needs to get data from the memory, it performs a
+				<cite>memory fetch</cite>. </p>
+				<p>A memory fetch involves the following steps. </p>
+				<ol>
+					<li style="PADDING-RIGHT: 5pt; PADDING-LEFT: 5pt; PADDING-BOTTOM: 5pt; PADDING-TOP: 5pt">
+					copy the memory address into the MAR 
+					</li>
+					<li style="PADDING-RIGHT: 5pt; PADDING-LEFT: 5pt; PADDING-BOTTOM: 5pt; PADDING-TOP: 5pt">
+					decode the memory address 
+					</li>
+					<li style="PADDING-RIGHT: 5pt; PADDING-LEFT: 5pt; PADDING-BOTTOM: 5pt; PADDING-TOP: 5pt">
+					copy the contents of the memory cell into the MDR </li>
+				</ol>
+				<p>&nbsp;</p>
+				<p><cite style="COLOR: #800000">Memory Store</cite> </p>
+				<p>When the CPU needs to put data into the memory, it performs a
+				<cite>memory store</cite>. </p>
+				<p>A memory store involves the following steps. </p>
+				<ol>
+					<li style="PADDING-RIGHT: 5pt; PADDING-LEFT: 5pt; PADDING-BOTTOM: 5pt; PADDING-TOP: 5pt">
+					copy the memory address into the MAR 
+					</li>
+					<li style="PADDING-RIGHT: 5pt; PADDING-LEFT: 5pt; PADDING-BOTTOM: 5pt; PADDING-TOP: 5pt">
+					copy the data into the MDR 
+					</li>
+					<li style="PADDING-RIGHT: 5pt; PADDING-LEFT: 5pt; PADDING-BOTTOM: 5pt; PADDING-TOP: 5pt">
+					decode the memory address 
+					</li>
+					<li style="PADDING-RIGHT: 5pt; PADDING-LEFT: 5pt; PADDING-BOTTOM: 5pt; PADDING-TOP: 5pt">
+					copy the contents of the MDR into the memory cell </li>
+				</ol>
+				<p>&nbsp;</p>
+				<cite style="COLOR: #800000">Fetch-Store Controller</cite> 
+				<p>The <cite>fetch-store controller</cite> determines the data 
+				flows between the MDR and the memory. </p>
+				<p>When the CPU wants to access memory, the CU sends the 
+				appropriate signal to the fetch-store controller. </p>
+			</blockquote>
+		</blockquote>
+		</td>
+	</tr>
+</table>
+<p>&nbsp;</p>
+<p><img border="0" src="vonn3.jpg" width="833" height="756"></p>
+<p>&nbsp;</p>
+<table cellPadding="5" width="100%" id="table4">
+	<tr>
+		<td style="VERTICAL-ALIGN: top;  TEXT-ALIGN: left">
+		<blockquote>
+			<em style="COLOR: #800000">Input/Output (I/O) Unit</em> 
+			<blockquote>
+				Memory and central processor speeds are in nanoseconds 
+				(billionth of a second.) Input/output devices speeds are in 
+				milliseconds (thousandth of a second.) 
+				<p>To deal with these speed differences, computers use separate 
+				processors (I/O controllers) to handle input and output. </p>
+				<p>These processors free the central processing unit to do other 
+				tasks. </p>
+				<p>The I/O controller has two parts: I/O buffer and control 
+				logic. The I/O buffer stores the data being transferred to or 
+				from the I/O device. </p>
+				<p>The control logic controls the direction of flow and 
+				communicates with the central processing unit. </p>
+				<p>When output is required, the data is transferred from memory 
+				to the I/O buffer. Once the data is in the buffer, the I/O 
+				controller takes over. </p>
+				<p>It transfers the data to the I/O device. When it is finished, 
+				it sends a signal called an interrupt to the central processor 
+				to let the central processor know that the transfer is complete.
+				</p>
+				<p>For input the central processor lets the I/O controller know 
+				it needs data. The I/O controller transfers the data from the 
+				I/O device to the I/O buffer. </p>
+				<p>Once the transfer is complete, the 
+				I/O controller sends a signal to the central processor to let 
+				the central processor know that the transfer is complete.</p>
+				<p>&nbsp;Then 
+				the data is transferred to the memory. </p>
+			</blockquote>
+		</blockquote>
+		</td>
+	</tr>
+</table>
+<p>&nbsp;</p>
+<p><img border="0" src="io.gif" width="912" height="693"></p>
+<p>&nbsp;</p>
+<table cellPadding="5" width="100%" id="table5">
+	<tr>
+		<td style="VERTICAL-ALIGN: top; TEXT-ALIGN: left">
+		<blockquote>
+		
+			<p><em style="COLOR: #800000">Arithmetic-Logic Unit (ALU)</em> </p>
+			<blockquote>
+				Calculations and comparisons take place in the arithmetic-logic 
+				unit. To act on an operation, the data is transferred in to 
+				registers. 
+				<p>From there the data is transferred to the ALU for processing.
+				</p>
+				<p>One way to set up and ALU is to have the ALU apply all 
+				operations on the data. Then select the result desired. </p>
+				<p>In the illustration below, the ALU supports three operations: 
+				add, equal, and sub. The data would flow from the appropriate 
+				registers to the ALU. </p>
+				<p>The data would be added, compared for 
+				equality, and subtracted. </p>
+				<p>The results are fed into a multiplexor. Selector lines from 
+				the control unit feed signals into the multiplexor to control 
+				which result passes out of the ALU. </p>
+				<p>The result passes back to another register for future use.
+				</p>
+			</blockquote>
+		</blockquote>
+		</td>
+	</tr>
+</table>
+<p>&nbsp;</p>
+<p><img border="0" src="alu.gif" width="800" height="1028"></p>
+<p>&nbsp;</p>
+<table cellPadding="5" width="100%" id="table6">
+	<tr>
+		<td style="VERTICAL-ALIGN: top; TEXT-ALIGN: left">
+		<blockquote>
+			<p><em style="COLOR: #800000">Control Unit (CU)</em> </p>
+			<blockquote>
+				The control unit uses two registers: program counter (PC) and 
+				instruction register (IR). 
+				<p>The PC holds the address of the next instruction in memory.
+				</p>
+				<p>Because the Von Neumann architecture calls for sequential 
+				execution of instruction, the PC may have its own incrementor to 
+				move to the next location in memory.</p>
+				<p>In reality, things are more 
+				involved here. </p>
+				<p>To execute an instruction, it is moved to the IR. The op code 
+				portion of the instruction is decoded to active appropriate 
+				selector lines. </p>
+				<p>The signals from these selector lines are sent to other parts 
+				of the systems to control which circuits are activated. </p>
+			</blockquote>
+		</blockquote>
+		</td>
+	</tr>
+</table>
+<p>&nbsp;</p>
+<p><img border="0" src="cu.gif" width="726" height="513"></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+
+</body>
+
+</html>

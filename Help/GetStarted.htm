@@ -1,0 +1,288 @@
+<html dir="ltr">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>Get Started</title>
+</head>
+
+<body>
+
+<p><u><b><font size="4" face="Arial">Get Started </font></b></u></p>
+<p>&nbsp;</p>
+<p><u><font size="4" face="Arial"><b>Lesson 1</b></font></u></p>
+<p><font face="Arial">1)&nbsp; Run the program. The program is opened in Main 
+Window .</font></p>
+<p><font face="Arial">2)&nbsp; Now create an assembly program:</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; Choose in main menu&nbsp;
+<a href="AssemblyEditor.htm">Assembly Editor</a> . It is opened the editor for 
+creation </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; of assembly code.&nbsp; Write next code (copy from here):</font></p>
+<p>&nbsp;</p>
+<p><font face="Arial">;&nbsp; start address</font></p>
+<p><b><font face="Arial">100</font></b></p>
+<p><font face="Arial">;&nbsp; number of lines</font></p>
+<p><b><font face="Arial">2</font></b></p>
+<p><b><font face="Arial">97&nbsp;&nbsp; 1</font></b></p>
+<p><font face="Arial">;&nbsp; load value 1 from address 97 to register A</font></p>
+<p><b><font face="Arial">100&nbsp; LNA&nbsp; 97</font></b></p>
+<p>&nbsp;</p>
+<p><font face="Arial">3)&nbsp; Press the button &quot;Compile&quot;. You receive an error in 
+&quot;Output&quot; window:</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp; &quot;Error, line '100&nbsp; LNA&nbsp; 97': First operand must 
+be command&quot; .</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp; &nbsp;It means that first operand 'LNA' is not command.</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; Click on this line (error line in &quot;Output&quot; window) and 
+wrong assembly line will be </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; selected&nbsp; in assembly code text.</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; Right command is 'LDA' (load to register 
+<a href="RegisterA.htm">A</a>). Change wrong 
+command to the right one </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; and click on &quot;Compile&quot;&nbsp; button again. Compilation succeeded.
+</font></p>
+<p><font face="Arial">4)&nbsp; In menu choose <b>File -&gt; Save</b>. In opened dialog box write 
+file name and click </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; &quot;Save&quot; button.&nbsp; Your code will be saved&nbsp; with <b>'asm'</b> extension.</font></p>
+<p><font face="Arial">5)&nbsp; Click&nbsp; <b>File -&gt; New</b> . You will receive an empty page 
+for writing of new assembly code. </font></p>
+<p><font face="Arial">6)&nbsp; Click <b>File -&gt; Load</b> . It will be opened dialog box &quot;Open 
+File&quot;. Choose previously </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; saved file&nbsp; and click &quot;Open&quot; button. The chosen file will be opened in Assembly Editor.</font></p>
+<p><font face="Arial">7)&nbsp; Click &quot;Close&quot; button. Assembly Editor will be closed.</font></p>
+<p><font face="Arial">8)&nbsp; If you want to know propose and description of 
+some element (register, main memory, </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; control and etc.) do right click&nbsp; mouse button and will be opened Help.chm file with 
+</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; matching&nbsp; page with explanations.</font></p>
+<p>&nbsp;</p>
+
+<p><u><font size="4" face="Arial"><b>Lesson 2</b></font></u></p>
+<p><font face="Arial">1)&nbsp; Open the file, created in <u>Lesson 1</u>, in&nbsp;
+<a href="AssemblyEditor.htm">Assembly Editor</a> .</font></p>
+<p><font face="Arial">2)&nbsp; Compile it.</font></p>
+<p><font face="Arial">3)&nbsp; If compilation succeeded click &quot;Run&quot; item in 
+menu. The assembly program</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; is loaded to main memory. 
+Assembly Editor will be closed.</font></p>
+<p><font face="Arial">4)&nbsp; Look at&nbsp; <a href="MainMemory.htm">Main 
+Memory</a> . Two lines of your program will appear&nbsp; there: </font></p>
+<p><b><font face="Arial">&nbsp;&nbsp;&nbsp; 97&nbsp;&nbsp; 1</font></b></p>
+<p><b><font face="Arial">&nbsp;&nbsp;&nbsp; 100&nbsp; LDA&nbsp; 0 97</font></b></p>
+<p><font face="Arial"><b>&nbsp;&nbsp;&nbsp; </b>&nbsp;<b><u>Important</u></b>! 
+By loading an assembly program to memory in some command </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; is added second operand, 
+addressing mode (0/1),&nbsp; automatically .</font></p>
+<p><font face="Arial">5)&nbsp;&nbsp; Look at&nbsp; <a href="ControlPanel.htm">
+Control Panel</a> . Start address is 100 - first number of your program.</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; end address is 32767 (last 
+address in main memory) is set automatically :</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>&nbsp;From&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+100</b></font></p>
+<p><b><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; To&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+32767</font></b></p>
+<p><font face="Arial"><b>&nbsp;</b>6) <b>&nbsp;</b>Click &quot;Run&quot; button. 
+Caption of the button is changed to &quot;Pause&quot;</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Starts running of 
+assembly code, loaded to main memory.</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; On&nbsp;
+<a href="ControlPanel.htm">Control Panel</a>&nbsp; you can view this running. 
+Some important things:</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; In this software word 
+'<b>register</b>' means: <a href="ALU.htm">ALU</a> register, <a href="Bus.htm">bus</a>,&nbsp;
+<a href="IO.htm">I/O port</a>,&nbsp;</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="MainMemory.htm">main memory</a> cell .</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; a)&nbsp; When value 
+of some register must be changed, first of all, its color</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+is changed to red one. After this is changed its value. At the end </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+of this operation the register returns its original color.</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b)&nbsp;&nbsp; During 
+performing&nbsp; of value copying operation between two registers.</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+Origin register gets blue color and destination register gets red one.</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+Value from origin register is copied to destination one. At the end </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+of this operation both registers return their original color.</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; c)&nbsp; In 
+main memory a register containing a command, that is executed ,has orange </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color. In
+<a href="ReportWindow.htm">Report Window</a>&nbsp; you can see report about all 
+the operations are </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; performed during&nbsp; running of&nbsp; assembly code.
+</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; During of 
+running perform some operations in Control Panel:</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (i)&nbsp;&nbsp; 
+Change speed of running by moving of slider of &quot;Delay&quot; track bar.</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (ii)&nbsp; 
+Click on &quot;Pause&quot; button - running stopped (pause) . The &quot;Pause&quot; button got 
+</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; caption &quot;Run&quot;.</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (iii) Click 
+this button again - running renewed, its caption changed to &quot;Pause&quot;.</font></p>
+<p><font face="Arial">7)&nbsp;&nbsp; After end of running&nbsp; save created 
+report. Click &quot;Save Report&quot; item in main menu.</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; In opened dialog box choose name for report and 
+click button &quot;Save&quot;. </font></p>
+<p>&nbsp;</p>
+<p><u><b><font face="Arial" size="4">Lesson 3</font></b></u></p>
+<p><font face="Arial">1)&nbsp; Open&nbsp; <a href="AssemblyEditor.htm">Assembly 
+Editor</a>, load file, created in Lesson 1, compile it, click the &quot;Run&quot; </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; item in 
+menu.</font></p>
+<p><font face="Arial">2)&nbsp; Change command at address 100 in main memory. See 
+&quot;Edit single assembly line&quot; </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; section of
+<a href="MainMemory.htm">
+&nbsp;Main Memory</a>&nbsp; page for description of this operation. Change current 
+</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; command for&nbsp; '<b>LDX 0 97</b>' .</font></p>
+<p><font face="Arial">3)&nbsp; Run new assembly code. At the end of funning 
+register <a href="RegisterX.htm">X</a> must receive value 1.</font></p>
+<p><font face="Arial">4)&nbsp; Load new assembly code to Assembly Editor. </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; In
+<a href="ControlPanel.htm">Control Panel</a>&nbsp; fields&nbsp; 'From'&nbsp;and&nbsp;'To' set:</font></p>
+<p><font face="Arial"> <b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;From&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</b></font><b><font face="Arial">97</font></b></p>
+<p><b><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; To&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+100</font></b></p>
+<p><font face="Arial"><b>&nbsp;&nbsp;&nbsp;&nbsp; </b>Click the button&nbsp; 
+&quot;Edit Code&quot;. It will be opened Assembly Editor with selected code. </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; See &quot;Edit several assembly lines&quot; 
+section of <a href="MainMemory.htm">Main Memory</a> page for description </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; of this 
+operation.</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; <u><b>Don't forget to enter start 
+address of program and&nbsp; number of program lines</b></u>.</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; <u>You must receive</u>:</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp; ; Add start address </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp; <b>100</b></font></p>
+<p><b><font face="Arial">&nbsp;&nbsp; </font></b><font face="Arial">&nbsp;; Add 
+number of lines </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp; <b>2</b></font></p>
+<p><b><font face="Arial">&nbsp;&nbsp; </font></b><font face="Arial"><b>&nbsp;97 
+1</b></font></p>
+<p><b><font face="Arial">&nbsp; </font></b><font face="Arial"><b>&nbsp;100 LDX 0 
+97</b></font></p>
+<p><font face="Arial">5)&nbsp; Compile this code by pressing button &quot;Compile&quot; 
+and save it, choose&nbsp; <b>File -&gt; Save</b> . </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </font></p>
+<p><u><b><font face="Arial" size="4">Lesson 4</font></b></u></p>
+
+<p><font face="Arial">1)&nbsp;&nbsp; Open&nbsp; <a href="AssemblyEditor.htm">
+Assembly Editor</a> , load the program, created in Lesson 1.</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Compile it and load, by 
+clicking on &quot;Run&quot; item in menu, to main memory.</font></p>
+<p><font face="Arial">2)&nbsp; </font>&nbsp;<font face="Arial">Clear the main 
+memory from, just loaded, assembly code.</font> <font face="Arial">Set:&nbsp;&nbsp;&nbsp;
+</font>&nbsp;&nbsp; </p>
+<p><font face="Arial"> <b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;From&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</b></font><b><font face="Arial">97</font></b></p>
+<p><b><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; To&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+100</font></b></p>
+<p><font face="Arial"><b>&nbsp;&nbsp;&nbsp;&nbsp; </b>Click button &quot;Clear 
+Memory&quot; on <a href="ControlPanel.htm">Control Panel</a> . Two lines of assembly 
+code </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; disappeared.</font></p>
+<p><font face="Arial">3)&nbsp; Load to main memory the program, created in 
+Lesson 3.</font></p>
+<p><font face="Arial">4)&nbsp; Change (empty) line at address 98 in main memory, 
+set <b>100</b>. Also set&nbsp; '<b>ADD 1 97</b>' </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; at address 101. See &quot;Edit single assembly line&quot; 
+section of <a href="MainMemory.htm">
+&nbsp;Main Memory</a>&nbsp; page for </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; description of this operation.</font></p>
+<p><font face="Arial">5)&nbsp; Run this assembly code. At end of running 
+register <a href="RegisterA.htm">A</a> must have value 100.</font></p>
+<p><font face="Arial">6)&nbsp; Run it again:</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; a)&nbsp; Click &quot;New Run&quot; item in 
+main menu. All the registers in <a href="ComputerPanel.htm">Computer Panel</a> 
+are set to 0.</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; b)&nbsp; Check the check box 
+&quot;Fast Run&quot;. Now you perform fast running - you will see results </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; of running only!</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; c)&nbsp; Click button &quot;Run&quot;.</font></p>
+<p><font face="Arial">7)&nbsp; Save the new assembly code.</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; a)&nbsp;&nbsp;&nbsp; In
+<a href="ControlPanel.htm">Control Panel</a>&nbsp; fields&nbsp; 'From'&nbsp; and&nbsp; 
+'To' set:</font></p>
+<p><font face="Arial"> <b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;From&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+</b></font><b><font face="Arial">97</font></b></p>
+<p><b><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; To&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+101</font></b></p>
+<p><font face="Arial"><b>&nbsp;&nbsp;&nbsp;&nbsp; </b>Click the button&nbsp; 
+&quot;Edit Code&quot;. It will be opened Assembly Editor with selected code. </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; See &quot;Edit several assembly lines&quot; 
+section of <a href="MainMemory.htm">Main Memory</a> page for description </font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; of this 
+operation.</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; <u><b>Don't forget to enter start 
+address of program and&nbsp; number of program lines</b></u>.</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; <u>You must receive</u>:</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; ; Add start address </font></p>
+<p><b><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; 100</font></b></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; ; Add number of lines </font></p>
+<p><b><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; 4</font></b></p>
+<p><b><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; 97 1</font></b></p>
+<p><b><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; 98 100</font></b></p>
+<p><b><font face="Arial">&nbsp;&nbsp;&nbsp; 100 LDX 0 97</font></b></p>
+<p><font face="Arial"><b>&nbsp;&nbsp;&nbsp; 101 LDA 1 97</b><br>
+&nbsp;</font></p>
+<p><font face="Arial">&nbsp;&nbsp; b)&nbsp; Compile and save this program.</font></p>
+<p>&nbsp;</p>
+<p><u><b><font face="Arial" size="4">Lesson 5</font></b></u></p>
+<p><font face="Arial">1)&nbsp; Open&nbsp; <a href="AssemblyEditor.htm">Assembly 
+Editor</a> . Write and compile there next code:</font></p>
+<p><font face="Arial">&nbsp;&nbsp; <br>
+; Add start address <br>
+<br>
+<b>100</b><br>
+<br>
+; Add number of lines <br>
+<br>
+<b>3</b><br>
+<br>
+; address of interrupt procedure</font></p>
+<p><font face="Arial"><b>1 105<br>
+</b><br>
+; start address of program</font></p>
+<p><font face="Arial"><b>100 JMP 100</b><br>
+<br>
+<br>
+; interrupt procedure - does nothing, returns only</font></p>
+<p><b><font face="Arial">105 IRET</font></b></p>
+<p>&nbsp;</p>
+<p><font face="Arial">Click &quot;Run&quot; in menu to load the code to main memory.</font></p>
+<p><font face="Arial">The program all time jump on address 100 till&nbsp; user 
+invokes </font></p>
+<p><font face="Arial">an interrupt with index 1. Interrupts procedure does 
+nothing, it has</font></p>
+<p><font face="Arial">one command only - return, it means - return to address 
+100.</font></p>
+<p>&nbsp;</p>
+<p><font face="Arial">2)&nbsp; Now we want to prepare and invoke an interrupt.
+</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; Click on &quot;Set Events&quot; item of 
+main menu. In opened&nbsp; &quot;<a href="EventsWindow.htm">Events</a>&quot; dialog box 
+set values:</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp;
+<img border="0" src="events3.jpg" width="290" height="419"></font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; Press &quot;OK&quot; button.</font></p>
+<p>&nbsp;</p>
+<p><font face="Arial">3)&nbsp; Run the assembly code. You see that the program 
+executes</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; one only command at address 100.</font></p>
+<p><font face="Arial">4)&nbsp; Press button &quot;Set Event&quot; to invoke prepared 
+events.</font></p>
+<p><font face="Arial">5)&nbsp; After returning from interrupt procedure stop 
+running of program</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp; (endless jumping on address 100) by 
+clicking the button &quot;Pause&quot;</font></p>
+<p><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; and clicking on &quot;New Run&quot; item in 
+main menu.</font></p>
+
+</body>
+
+</html>

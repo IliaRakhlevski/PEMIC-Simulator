@@ -1,0 +1,34 @@
+<html dir="rtl">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>Command SHL</title>
+</head>
+
+<body>
+
+<p dir="ltr" align="left"><u><b><font size="4">Command SHL</font></b></u></p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><u><b>Description:</b></u></p>
+<p dir="ltr" align="left">Performs one bit shift left of values of register 
+<a href="RegisterA.htm">A</a>.</p>
+<p dir="ltr" align="left">Result of the operation is stored in register A.</p>
+<p dir="ltr" align="left">This operation is equal to multiplying by 2.</p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><u><b>Parameters:</b></u></p>
+<p dir="ltr" align="left">No parameters.</p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><u><b>Example:</b></u></p>
+<p dir="ltr" align="left"><b>99&nbsp; 100</b></p>
+<p dir="ltr" align="left">; loads value 100&nbsp; from address 99</p>
+<p dir="ltr" align="left"><b>100&nbsp; LDA&nbsp; 99</b></p>
+<p dir="ltr" align="left">; one bit shift left of value (100) of register A, 
+result is 200</p>
+<p dir="ltr" align="left"><b>101&nbsp; SHL </b></p>
+<p dir="ltr" align="left">; stores value of register A (200) to address 103</p>
+<p dir="ltr" align="left"><b>102&nbsp; STA 103</b></p>
+
+</body>
+
+</html>

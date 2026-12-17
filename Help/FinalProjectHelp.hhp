@@ -1,0 +1,24 @@
+[OPTIONS]
+Compatibility=1.1 or later
+Compiled file=FinalProjectHelp.chm
+Contents file=Table of Contents.hhc
+Default Window=Window
+Default topic=Title.htm
+Display compile progress=No
+Language=0x409 English (United States)
+Title=PEMIC Simulator Help
+
+[WINDOWS]
+Window=,"Table of Contents.hhc",,"Title.htm",,,,,,0x42120,,0x2006,[162,135,1060,678],,,,,,,0
+
+
+[FILES]
+RegisterA.htm
+RegisterMBR.htm
+Title.htm
+RegisterMAR.htm
+RegisterPC.htm
+RegisterX.htm
+
+[INFOTYPES]
+

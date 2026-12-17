@@ -1,0 +1,41 @@
+<html dir="rtl">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>ALU - Arithmetic Logic Unit</title>
+</head>
+
+<body>
+
+<p dir="ltr" align="left"><u><b><font size="4">ALU - Arithmetic Logic Unit</font></b></u></p>
+<p dir="ltr" align="left">In this unit are performed operations:</p>
+<p dir="ltr" align="left">1) Arithmetic - <a href="commandADD.htm">adding</a>, 
+<a href="commandSUB.htm">subtracting</a>.</p>
+<p dir="ltr" align="left">2) Logic - <a href="commandAND.htm">AND</a>, 
+<a href="commandOR.htm">OR</a>,&nbsp; <a href="commandSHL.htm">Shift left</a>, 
+<a href="commandCMP.htm">Comparing</a>.</p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left">
+<img border="0" src="Alu.jpg" width="298" height="168"></p>
+<p dir="ltr" align="left">It is found in CPU.</p>
+<p dir="ltr" align="left">In the ALU there are 3 registers, length 24 bits:</p>
+<ul dir="ltr">
+	<li dir="ltr">
+	<p dir="ltr" align="left">A - receives data from register 
+	<a href="RegisterA.htm">A</a> of CPU.</li>
+	<li dir="ltr">
+	<p dir="ltr" align="left">MBR - receives data from register 
+	<a href="RegisterMBR.htm">MBR</a> of CPU.</li>
+	<li dir="ltr">
+	<p dir="ltr" align="left">Result - receives result of arithmetic-logic 
+	operations between&nbsp; data&nbsp; is contained in <a href="RegisterA.htm">A</a> and
+	<a href="RegisterMBR.htm">MBR</a> registers.</li>
+</ul>
+<p dir="ltr" align="left">Data in all 3 registers is presented in binary format.</p>
+<p dir="ltr" align="left">Data from Result register (except of comparing 
+operation) is copied to register <a href="RegisterA.htm">A</a> of CPU.</p>
+
+</body>
+
+</html>

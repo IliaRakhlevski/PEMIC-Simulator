@@ -1,0 +1,36 @@
+<html dir="rtl">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>Command&nbsp; OUT</title>
+</head>
+
+<body>
+
+<p dir="ltr" align="left"><u><b><font size="4">Command&nbsp; OUT</font></b></u></p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><u><b>Description</b></u>:</p>
+<p dir="ltr" align="left">Stores first 8 bits of register 
+<a href="RegisterA.htm">A</a> in some port of <a href="IO.htm">I/O 
+device</a>.</p>
+<p dir="ltr" align="left">&nbsp;Address of port (its number 0-3) is given by 
+parameter.</p>
+<p dir="ltr" align="left">Stored value, that is presented as unsigned number&nbsp; 
+0 - 255.</p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><u><b>Parameters:</b></u></p>
+<p dir="ltr" align="left">1st - address (number) of I/O device port.</p>
+<p dir="ltr" align="left">&nbsp;&nbsp;&nbsp; Values - 0...3</p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><u><b>Examples</b></u>:</p>
+<p dir="ltr" align="left">Value of register A is 1000.</p>
+<p dir="ltr" align="left"><b>OUT&nbsp; 2</b></p>
+<p dir="ltr" align="left">Stores first 8 bit of register A to I/O port with 
+index 2.</p>
+<p dir="ltr" align="left">First 8 bits of value 1000 is 232.</p>
+<p dir="ltr" align="left">&nbsp;</p>
+
+</body>
+
+</html>

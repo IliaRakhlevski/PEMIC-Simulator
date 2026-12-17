@@ -29,10 +29,14 @@ namespace Simulator
         public Computer computer;            // logic computer
         public UInt16 delay;                 // delay for running (ms)
         public bool IfFastRun;               // if fast (without UI updating ) running
-        public RunState state;               // state of running process
+        public volatile RunState state;      // state of running process (read by UI thread)
         string cur_oper_string;              // string for current operation value
         Color backColor;                     // default color of computer elements
-        public bool IfClose;                 // if running thread is closed
+        public volatile bool IfClose;        // if running thread is closed (set by UI thread)
+
+        // signaled = running, non-signaled = paused;
+        // the running thread waits on it at every step
+        public ManualResetEvent PauseEvent = new ManualResetEvent(true);
 
 
         // constructor of the class
@@ -52,8 +56,9 @@ namespace Simulator
         // delay of assembly code run process
         void Delay()
         {
-            if (!IfFastRun) 
+            if (!IfFastRun)
                  Thread.Sleep(delay);
+            PauseEvent.WaitOne();   // blocks here while paused
             if (IfClose == true)
             {
                 Exception ex = new Exception("Close application");
@@ -200,7 +205,7 @@ namespace Simulator
 
             // copy value (15 bits) from MBR to PC
             Int32 temp = computer.MBR.GetNumber();
-            computer.MBR.ClearBits(16, 23);
+            computer.MBR.ClearBits(15, 23);
             computer.MBR.GetNumberFromBits();
             Int32 val = computer.MBR.GetNumber();
             computer.MBR.SetNumber(temp);
@@ -385,13 +390,13 @@ namespace Simulator
             if (!IfFastRun)
             {
                 MainForm.Change_CurOper_Value(cur_oper_string);
-                MainForm.labelRegMBR.BackColor = Color.Blue;
+                MainForm.SetColor(MainForm.labelRegMBR, Color.Blue);
                 Delay();
-                MainForm.labelRegO.BackColor = Color.Red;
-                MainForm.labelRegS.BackColor = Color.Red;
-                MainForm.labelRegC.BackColor = Color.Red;
-                MainForm.labelRegZ.BackColor = Color.Red;
-                MainForm.labelRegM.BackColor = Color.Red;
+                MainForm.SetColor(MainForm.labelRegO, Color.Red);
+                MainForm.SetColor(MainForm.labelRegS, Color.Red);
+                MainForm.SetColor(MainForm.labelRegC, Color.Red);
+                MainForm.SetColor(MainForm.labelRegZ, Color.Red);
+                MainForm.SetColor(MainForm.labelRegM, Color.Red);
                 Delay();
             }
             // copy value (5 bits) from MBR to SW
@@ -421,12 +426,12 @@ namespace Simulator
             if (!IfFastRun)
             {
                 Delay();
-                MainForm.labelRegMBR.BackColor = backColor;
-                MainForm.labelRegO.BackColor = backColor;
-                MainForm.labelRegS.BackColor = backColor;
-                MainForm.labelRegC.BackColor = backColor;
-                MainForm.labelRegZ.BackColor = backColor;
-                MainForm.labelRegM.BackColor = backColor;
+                MainForm.SetColor(MainForm.labelRegMBR, backColor);
+                MainForm.SetColor(MainForm.labelRegO, backColor);
+                MainForm.SetColor(MainForm.labelRegS, backColor);
+                MainForm.SetColor(MainForm.labelRegC, backColor);
+                MainForm.SetColor(MainForm.labelRegZ, backColor);
+                MainForm.SetColor(MainForm.labelRegM, backColor);
                 MainForm.Change_CurOper_Value("");
                 Delay();
             }
@@ -453,13 +458,13 @@ namespace Simulator
             if (!IfFastRun)
             {
                 MainForm.Change_CurOper_Value(cur_oper_string);
-                MainForm.labelRegO.BackColor = Color.Blue;
-                MainForm.labelRegS.BackColor = Color.Blue;
-                MainForm.labelRegC.BackColor = Color.Blue;
-                MainForm.labelRegZ.BackColor = Color.Blue;
-                MainForm.labelRegM.BackColor = Color.Blue;
+                MainForm.SetColor(MainForm.labelRegO, Color.Blue);
+                MainForm.SetColor(MainForm.labelRegS, Color.Blue);
+                MainForm.SetColor(MainForm.labelRegC, Color.Blue);
+                MainForm.SetColor(MainForm.labelRegZ, Color.Blue);
+                MainForm.SetColor(MainForm.labelRegM, Color.Blue);
                 Delay();
-                MainForm.labelRegMBR.BackColor = Color.Red;
+                MainForm.SetColor(MainForm.labelRegMBR, Color.Red);
                 Delay();
             }
             computer.MBR.SetNumber(computer.SW.GetNumber());
@@ -467,12 +472,12 @@ namespace Simulator
             if (!IfFastRun)
             {
                 Delay();
-                MainForm.labelRegMBR.BackColor = backColor;
-                MainForm.labelRegO.BackColor = backColor;
-                MainForm.labelRegS.BackColor = backColor;
-                MainForm.labelRegC.BackColor = backColor;
-                MainForm.labelRegZ.BackColor = backColor;
-                MainForm.labelRegM.BackColor = backColor;
+                MainForm.SetColor(MainForm.labelRegMBR, backColor);
+                MainForm.SetColor(MainForm.labelRegO, backColor);
+                MainForm.SetColor(MainForm.labelRegS, backColor);
+                MainForm.SetColor(MainForm.labelRegC, backColor);
+                MainForm.SetColor(MainForm.labelRegZ, backColor);
+                MainForm.SetColor(MainForm.labelRegM, backColor);
                 MainForm.Change_CurOper_Value("");
                 Delay();
             }
@@ -575,7 +580,7 @@ namespace Simulator
 
             // copy value (15 bits) from MBR to X
             Int32 temp= computer.MBR.GetNumber();
-            computer.MBR.ClearBits(16, 23);
+            computer.MBR.ClearBits(15, 23);
             computer.MBR.GetNumberFromBits();
             Int32 val = computer.MBR.GetNumber();
             computer.MBR.SetNumber(temp);
@@ -702,15 +707,15 @@ namespace Simulator
                 MainForm.Change_CurOper_Value(cur_oper_string);
                 
                 if (addr == 0)
-                    MainForm.labelPort0.BackColor = Color.Blue;
+                    MainForm.SetColor(MainForm.labelPort0, Color.Blue);
                 else if (addr == 1)
-                    MainForm.labelPort1.BackColor = Color.Blue;
+                    MainForm.SetColor(MainForm.labelPort1, Color.Blue);
                 else if (addr == 2)
-                    MainForm.labelPort2.BackColor = Color.Blue;
+                    MainForm.SetColor(MainForm.labelPort2, Color.Blue);
                 else if (addr == 3)
-                    MainForm.labelPort3.BackColor = Color.Blue;
+                    MainForm.SetColor(MainForm.labelPort3, Color.Blue);
                 Delay();
-                MainForm.labelDataBus.BackColor = Color.Red;                
+                MainForm.SetColor(MainForm.labelDataBus, Color.Red);                
             }
 
             Delay();
@@ -745,15 +750,15 @@ namespace Simulator
 
                 Delay();
                 if (addr == 0)
-                    MainForm.labelPort0.BackColor = backColor;
+                    MainForm.SetColor(MainForm.labelPort0, backColor);
                 else if (addr == 1)
-                    MainForm.labelPort1.BackColor = backColor;
+                    MainForm.SetColor(MainForm.labelPort1, backColor);
                 else if (addr == 2)
-                    MainForm.labelPort2.BackColor = backColor;
+                    MainForm.SetColor(MainForm.labelPort2, backColor);
                 else if (addr == 3)
-                    MainForm.labelPort3.BackColor = backColor;
+                    MainForm.SetColor(MainForm.labelPort3, backColor);
 
-                MainForm.labelDataBus.BackColor = backColor;
+                MainForm.SetColor(MainForm.labelDataBus, backColor);
                 MainForm.Change_CurOper_Value("");
                 Delay();
             }
@@ -787,16 +792,16 @@ namespace Simulator
             if (!IfFastRun)
             {
                 MainForm.Change_CurOper_Value(cur_oper_string);
-                MainForm.labelDataBus.BackColor = Color.Blue;
+                MainForm.SetColor(MainForm.labelDataBus, Color.Blue);
                 Delay();
                 if (addr == 0)
-                    MainForm.labelPort0.BackColor = Color.Red;
+                    MainForm.SetColor(MainForm.labelPort0, Color.Red);
                 else if (addr == 1)
-                    MainForm.labelPort1.BackColor = Color.Red;
+                    MainForm.SetColor(MainForm.labelPort1, Color.Red);
                 else if (addr == 2)
-                    MainForm.labelPort2.BackColor = Color.Red;
+                    MainForm.SetColor(MainForm.labelPort2, Color.Red);
                 else if (addr == 3)
-                    MainForm.labelPort3.BackColor = Color.Red;
+                    MainForm.SetColor(MainForm.labelPort3, Color.Red);
             }
 
             Delay();
@@ -832,15 +837,15 @@ namespace Simulator
 
                 Delay();
                 if (addr == 0)
-                    MainForm.labelPort0.BackColor = backColor;
+                    MainForm.SetColor(MainForm.labelPort0, backColor);
                 else if (addr == 1)
-                    MainForm.labelPort1.BackColor = backColor;
+                    MainForm.SetColor(MainForm.labelPort1, backColor);
                 else if (addr == 2)
-                    MainForm.labelPort2.BackColor = backColor;
+                    MainForm.SetColor(MainForm.labelPort2, backColor);
                 else if (addr == 3)
-                    MainForm.labelPort3.BackColor = backColor;
+                    MainForm.SetColor(MainForm.labelPort3, backColor);
 
-                MainForm.labelDataBus.BackColor = backColor;
+                MainForm.SetColor(MainForm.labelDataBus, backColor);
                 MainForm.Change_CurOper_Value("");
                 Delay();
             }
@@ -869,7 +874,7 @@ namespace Simulator
             if (!IfFastRun)
             {
                 MainForm.Change_CurOper_Value(cur_oper_string);
-                MainForm.labelDataBusM.BackColor = Color.Blue;
+                MainForm.SetColor(MainForm.labelDataBusM, Color.Blue);
                 Delay();
                 MainForm.Change_MemList_Value(addr, Color.Red, "null");                
                 Delay();
@@ -893,7 +898,7 @@ namespace Simulator
                 
                 Delay();
                 MainForm.Change_MemList_Value(addr, Color.White, "null");
-                MainForm.labelDataBusM.BackColor = backColor;
+                MainForm.SetColor(MainForm.labelDataBusM, backColor);
                 MainForm.Change_CurOper_Value("");
                 Delay();
             }
@@ -929,7 +934,7 @@ namespace Simulator
                 MainForm.Change_CurOper_Value(cur_oper_string);
                 MainForm.Change_MemList_Value(addr, Color.Blue, "null");
                 Delay();
-                MainForm.labelDataBusM.BackColor = Color.Red;
+                MainForm.SetColor(MainForm.labelDataBusM, Color.Red);
                 Delay();
             }
             computer.MEM_Data.data.SetNumber(
@@ -939,7 +944,7 @@ namespace Simulator
             {
                 Delay();
                 MainForm.Change_MemList_Value(addr, Color.White, "null");
-                MainForm.labelDataBusM.BackColor = backColor;
+                MainForm.SetColor(MainForm.labelDataBusM, backColor);
                 MainForm.Change_CurOper_Value("");
                 Delay();
             }
@@ -1050,7 +1055,7 @@ namespace Simulator
                 MainForm.Change_CurOper_Value(cur_oper_string);
                 MainForm.Change_MemList_Value(addr, Color.Blue, "null");
                 Delay();
-                MainForm.labelDataBusM.BackColor = Color.Red;
+                MainForm.SetColor(MainForm.labelDataBusM, Color.Red);
                 Delay();
             }
             MainForm.Change_DataBusM_Value(computer.memory.memcells[addr].AssLineString);
@@ -1058,7 +1063,7 @@ namespace Simulator
             {
                 Delay();
                 MainForm.Change_MemList_Value(addr, Color.Orange, "null");
-                MainForm.labelDataBusM.BackColor = backColor;
+                MainForm.SetColor(MainForm.labelDataBusM, backColor);
                 MainForm.Change_CurOper_Value("");
                 Delay();
             }
@@ -1089,11 +1094,11 @@ namespace Simulator
             if (!IfFastRun)
             {                
                 MainForm.Change_CurOper_Value(cur_oper_string);
-                MainForm.labelRegMBR.BackColor = Color.Blue;
+                MainForm.SetColor(MainForm.labelRegMBR, Color.Blue);
                 Delay();
-                MainForm.labelIRAm.BackColor = Color.Red;
-                MainForm.labelIRCom.BackColor = Color.Red;
-                MainForm.labelRegIRAddr.BackColor = Color.Red;
+                MainForm.SetColor(MainForm.labelIRAm, Color.Red);
+                MainForm.SetColor(MainForm.labelIRCom, Color.Red);
+                MainForm.SetColor(MainForm.labelRegIRAddr, Color.Red);
                 Delay();
             }
             char[] delimiterChars = { ' ' };
@@ -1120,10 +1125,10 @@ namespace Simulator
             if (!IfFastRun)
             {
                 Delay();
-                MainForm.labelRegMBR.BackColor = backColor;
-                MainForm.labelIRAm.BackColor = backColor;
-                MainForm.labelIRCom.BackColor = backColor;
-                MainForm.labelRegIRAddr.BackColor = backColor;
+                MainForm.SetColor(MainForm.labelRegMBR, backColor);
+                MainForm.SetColor(MainForm.labelIRAm, backColor);
+                MainForm.SetColor(MainForm.labelIRCom, backColor);
+                MainForm.SetColor(MainForm.labelRegIRAddr, backColor);
                 MainForm.Change_CurOper_Value("");
                 Delay();
             }
@@ -1301,6 +1306,7 @@ namespace Simulator
         public void RunProgram()
         {
             IfClose = false;
+            PauseEvent.Set();
             state = RunState.Run;
             backColor = new Color();
             backColor = MainForm.labelRegMBR.BackColor;

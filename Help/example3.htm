@@ -1,0 +1,45 @@
+<html dir="ltr">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>100&nbsp; 6&nbsp; 98 10 99 60&nbsp; 100 LDA 98</title>
+</head>
+
+<body>
+
+<p>;&nbsp; <font face="Arial">Example of using SHL and JL commands for looping.</font></p>
+<p><font face="Arial">;&nbsp; The program performs shift left operation on 
+number 10</font></p>
+<p><font face="Arial">;&nbsp; is taken from address 98 till it gets more or 
+equal to</font></p>
+<p><font face="Arial">;&nbsp; number 60 from address 99<br>
+&nbsp;</font></p>
+<p><font face="Arial">;&nbsp; start address of the program</font></p>
+<p><font face="Arial"><b>100</b><br>
+<br>
+;&nbsp; number assembly lines (commands and data) in 
+program</font></p>
+<p><font face="Arial"><b>6</b><br>
+&nbsp;</font></p>
+<p><font face="Arial">;&nbsp; numbers are used in comparing operation </font>
+</p>
+<p><b><font face="Arial">98&nbsp; 10</font></b></p>
+<p><font face="Arial"><b>99&nbsp; 60</b><br>
+<br>
+;&nbsp; load number 10 from address 98 to register A</font></p>
+<p><b><font face="Arial">100 LDA 98</font></b></p>
+<p><font face="Arial">; shift one bit left the value of register A&nbsp; (equal 
+to multiplying by 2)</font></p>
+<p><b><font face="Arial">101 SHL </font></b></p>
+<p><font face="Arial">;&nbsp; compare the result with number 60 from address 99</font></p>
+<p><b><font face="Arial">102 CMP 99</font></b></p>
+<p><font face="Arial">;&nbsp; if the result is less then 60 jump to address 101
+</font></p>
+<p><font face="Arial">;&nbsp; otherwise continue&nbsp; to address 104&nbsp; - 
+end of program</font></p>
+<p><b><font face="Arial">103 JL 101</font></b></p>
+
+</body>
+
+</html>

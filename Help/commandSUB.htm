@@ -1,0 +1,52 @@
+<html dir="rtl">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>Command&nbsp; SUB</title>
+</head>
+
+<body>
+
+<p dir="ltr" align="left"><u><b><font size="4">Command&nbsp; </font></b>
+<font size="4"><b>SUB</b></font></u></p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><u><b>Description:</b></u></p>
+<p dir="ltr" align="left">Performs subtracting of value of register 
+<a href="RegisterMBR.htm">MBR</a>&nbsp; 
+from value of register <a href="RegisterA.htm">A</a>. </p>
+<p dir="ltr" align="left">Value of MBR is loaded from the 
+address, given by second parameter.</p>
+<p dir="ltr" align="left">Result of the adding is stored to register A. </p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><u><b>Parameters:</b></u></p>
+<p dir="ltr" align="left">1st - addressing mode (optional):</p>
+<p dir="ltr" align="left">Values:</p>
+<p dir="ltr" align="left">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0 - direct 
+mode (default).</p>
+<p dir="ltr" align="left">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 - 
+indirect mode.</p>
+<p dir="ltr" align="left">If parameter missing then it is used direct mode.</p>
+<p dir="ltr" align="left">2nd - address of value in main memory.</p>
+<p dir="ltr" align="left">Values: 0 - 32767.</p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><u><b>Example:</b></u></p>
+<p dir="ltr" align="left"><b>98&nbsp;&nbsp;&nbsp; 2000</b></p>
+<p dir="ltr" align="left"><b>99&nbsp;&nbsp;&nbsp; 1000</b></p>
+<p dir="ltr" align="left">; loads value 2000&nbsp; from address 98</p>
+<p dir="ltr" align="left"><b>100&nbsp; LDA&nbsp; 98</b></p>
+<p dir="ltr" align="left">; subtracts&nbsp; value, loaded to register MBR (1000) 
+from address 99,</p>
+<p dir="ltr" align="left">; from value of register A - 2000, loaded&nbsp; in 
+previous command , </p>
+<p dir="ltr" align="left">; from address 98.&nbsp; Result is written to register 
+A</p>
+<p dir="ltr" align="left"><b>101&nbsp; SUB 99</b></p>
+<p dir="ltr" align="left">; stores value of register A (1000 - result of adding) 
+to address 103</p>
+<p dir="ltr" align="left"><b>102&nbsp; STA&nbsp; 103</b></p>
+<p dir="ltr" align="left">&nbsp;</p>
+
+</body>
+
+</html>

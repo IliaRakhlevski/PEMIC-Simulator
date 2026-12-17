@@ -259,9 +259,16 @@ namespace Simulator
                     oper.opType == OperType.NumberAddress ||
                     oper.opType == OperType.NumberAddressAddressing)
                 {
+                    // data must fit into a 24-bit signed word
+                    Int32 value;
+                    if (!Int32.TryParse(oper.op, out value) || value < -8388608 || value > 8388607)
+                    {
+                        Error = "Data value must be in range -8388608 ... 8388607";
+                        return null;
+                    }
                     DataLine dl = new DataLine();
                     dl.type_line = TypeOfLine.Data;
-                    dl.number = Convert.ToInt32(oper.op);
+                    dl.number = value;
                     compiled_line = dl;
                     return compiled_line;
                 }
@@ -385,9 +392,9 @@ namespace Simulator
         // check if string can be address 0 - 32767
         static bool IfAddress(string line)
         {
-            if (IfNumber(line))
+            Int32 number;
+            if (IfNumber(line) && Int32.TryParse(line, out number))
             {
-                Int32 number = Convert.ToInt32(line);
                 if (number >= 0 && number <= 32767)
                     return true;
                 else
@@ -400,9 +407,9 @@ namespace Simulator
         // check if string can be addressing mode 0, 1
         static bool IfAddressing(string line)
         {
-            if (IfNumber(line))
+            Int32 number;
+            if (IfNumber(line) && Int32.TryParse(line, out number))
             {
-                Int32 number = Convert.ToInt32(line);
                 if (number == 0 || number == 1)
                     return true;
                 else

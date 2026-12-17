@@ -1,0 +1,50 @@
+<html dir="ltr">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>100&nbsp; 9&nbsp; 99 1 100 LDA 0 106 101 C</title>
+</head>
+
+<body>
+
+<p><font face="Arial">;&nbsp; Example of using of jump commands for looping:</font></p>
+<p><font face="Arial">;&nbsp; the program compares two numbers</font></p>
+<p><font face="Arial">;&nbsp; if they are equal - end of program; if the are</font></p>
+<p><font face="Arial">;&nbsp; not equal increments first number till</font></p>
+<p><font face="Arial">;&nbsp; two numbers get equal</font></p>
+<p>&nbsp;</p>
+<p><font face="Arial">;&nbsp; start address of the program</font></p>
+<p><b><font face="Arial">100</font></b></p>
+<p><font face="Arial">;&nbsp; number assembly lines (commands and data) in 
+program </font></p>
+<p><b><font face="Arial">9</font></b></p>
+<p><font face="Arial">;&nbsp; number 1 at address 99 is used to increment a 
+number at address 106</font></p>
+<p><b><font face="Arial">99 1</font></b></p>
+<p><font face="Arial">;&nbsp; start of loop: load&nbsp; a number stored at 
+address 106 to register A</font></p>
+<p><b><font face="Arial">100 LDA 0 106</font></b></p>
+<p><font face="Arial">;&nbsp; compare value of register A with number 20, stored 
+at address 107</font></p>
+<p><b><font face="Arial">101 CMP 0 107</font></b></p>
+<p><font face="Arial">;&nbsp; if they are equal jump to address 108 - exit the 
+loop, end of program</font></p>
+<p><b><font face="Arial">102 JE 108</font></b></p>
+<p><font face="Arial">; otherwise:</font></p>
+<p><font face="Arial">;&nbsp; add number 1 stored at address 99 and value of 
+register A</font></p>
+<p><font face="Arial">;&nbsp; result is stored in register A</font></p>
+<p><b><font face="Arial">103 ADD 99</font></b></p>
+<p><font face="Arial">;&nbsp; store value of register A at address 106</font></p>
+<p><b><font face="Arial">104 STA 106</font></b></p>
+<p><font face="Arial">;&nbsp; jump to address 100 - start of loop</font></p>
+<p><b><font face="Arial">105 JMP 100</font></b></p>
+<p><font face="Arial">; number 10</font></p>
+<p><b><font face="Arial">106 10</font></b></p>
+<p><font face="Arial">;&nbsp; number 20</font></p>
+<p><b><font face="Arial">107 20</font></b></p>
+
+</body>
+
+</html>

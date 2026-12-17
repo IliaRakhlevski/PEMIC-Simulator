@@ -1,0 +1,80 @@
+<html dir="ltr">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>New Page 1</title>
+</head>
+
+<body>
+
+<p>;&nbsp; <font face="Arial">&nbsp;Example of using I/O ports and interrupts.</font></p>
+<p><font face="Arial">;&nbsp;&nbsp; The program all time jumps on address 100</font></p>
+<p><font face="Arial">;&nbsp;&nbsp; till an user invokes events (see image):</font></p>
+<p><font face="Arial">;&nbsp;&nbsp; port 0 gets value 100,&nbsp; port 1 gets 
+value 200 and</font></p>
+<p><font face="Arial">;&nbsp;&nbsp; two interrupts are invoked: with index 2 and 
+index 3.</font></p>
+<p><font face="Arial">;&nbsp;&nbsp; Each of interrupts procedure receives value 
+from its I/O port,</font></p>
+<p><font face="Arial">;&nbsp; stores it at some address in memory, adds two 
+these values</font></p>
+<p><font face="Arial">;&nbsp; and writes the result (<u>first 8 bits</u>&nbsp; -&nbsp; 
+44 in our case) into I/O port 3. </font></p>
+<p><font face="Arial">;&nbsp; After this the program returns for jumping on 
+address 100. </font></p>
+<p><br>
+<font face="Arial">;&nbsp; start address</font></p>
+<p><b><font face="Arial">100</font></b></p>
+<p><font face="Arial">;&nbsp; number of lines</font></p>
+<p><font face="Arial"><b>16</b><br>
+&nbsp;</font></p>
+<p><font face="Arial">;&nbsp; interrupt with index 2 - procedure at address 200</font></p>
+<p><b><font face="Arial">2 200</font></b></p>
+<p><font face="Arial">;&nbsp; interrupt with index 3 - procedure at address 210</font></p>
+<p><b><font face="Arial">3 210</font></b></p>
+<p><font face="Arial"><br>
+;&nbsp; start of program - all time the program perform this command</font></p>
+<p><font face="Arial">;&nbsp; jump to the same place: waiting mode</font></p>
+<p><b><font face="Arial">100 JMP 100</font></b></p>
+<p><b><font face="Arial">102 0</font></b></p>
+<p><b><font face="Arial">103 0</font></b></p>
+<p><font face="Arial"><br>
+;&nbsp; add values stored at addresses 102 and 103 </font></p>
+<p><b><font face="Arial">110 LDA 102</font></b></p>
+<p><b><font face="Arial">111 ADD 103</font></b></p>
+<p><font face="Arial">;&nbsp; write the result of adding to I/O port 3</font></p>
+<p><b><font face="Arial">112 OUT 3</font></b></p>
+<p><font face="Arial">;&nbsp; return to interrupt procedure</font></p>
+<p><font face="Arial"><b>113 JMP 213</b><br>
+&nbsp;</font></p>
+<p><font face="Arial"><br>
+;&nbsp; interrupt procedure: receive value from I/O port 0</font></p>
+<p><font face="Arial">;&nbsp; and store it at address 102</font></p>
+<p><b><font face="Arial">200 IN 0</font></b></p>
+<p><b><font face="Arial">201 STA 102 </font></b></p>
+<p><font face="Arial"><b>202 IRET</b><br>
+<br>
+&nbsp;</font></p>
+<p><font face="Arial">;&nbsp; interrupt procedure: receive value from I/O port 1</font></p>
+<p><font face="Arial">;&nbsp; and store it at address 103</font></p>
+<p><b><font face="Arial">210 IN 1</font></b></p>
+<p><b><font face="Arial">211 STA 103 </font></b></p>
+<p><font face="Arial">;&nbsp; jump to address 110</font></p>
+<p><b><font face="Arial">212 JMP 110</font></b></p>
+<p><b><font face="Arial">213 IRET</font></b></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><font face="Arial">In order to create interrupt from main window go to</font></p>
+<p><font face="Arial">&quot;Events&quot; item in main menu. Set values:</font></p>
+<p><img border="0" src="events2.jpg" width="291" height="419"></p>
+<p><font face="Arial">Press &quot;OK&quot; button.</font></p>
+<p><font face="Arial">During running of the program invoke the interrupt by 
+pressing</font></p>
+<p><font face="Arial">&quot;Set Events&quot; button in main window.</font></p>
+
+<p>&nbsp;</p>
+
+</body>
+
+</html>

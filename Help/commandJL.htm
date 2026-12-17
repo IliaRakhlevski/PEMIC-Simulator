@@ -1,0 +1,49 @@
+<html dir="rtl">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>Command JL</title>
+</head>
+
+<body>
+
+<p dir="ltr" align="left"><u><b><font size="4">Command </font></b>
+<font size="4"><b>JL</b></font></u></p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><u><b>Description</b></u>:</p>
+<p dir="ltr" align="left">It is used after command&nbsp;
+<a href="commandCMP.htm">CMP</a>.</p>
+<p dir="ltr" align="left">Performs jumping to address given by parameter,</p>
+<p dir="ltr" align="left">&nbsp;if value in register <a href="RegisterA.htm">A</a> less than
+<a href="RegisterA.htm">MBR</a> value. In 
+this case </p>
+<p dir="ltr" align="left">(see register <a href="RegisterSW.htm">SW</a>)&nbsp; flag Z = 0&nbsp; and O is not 
+equal to S.</p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><u><b>Parameters:</b></u></p>
+<p dir="ltr" align="left">1st - destination address&nbsp; to jump to.</p>
+<p dir="ltr" align="left">Values:&nbsp; 0 - 32767.</p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><u><b>Examples</b></u>:</p>
+<p dir="ltr" align="left"><b>98&nbsp; 1000</b></p>
+<p dir="ltr" align="left"><b>99&nbsp; 3000</b></p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left">;&nbsp; loading of value from address 99&nbsp; - 1000 
+- to register A</p>
+<p dir="ltr" align="left"><b>100 LDA 98</b></p>
+<p dir="ltr" align="left">; comparing of value from register A with value from 
+address 99 (direct addressing mode) - 3000</p>
+<p dir="ltr" align="left"><b>101 CMP 99</b></p>
+<p dir="ltr" align="left">; jump to address 103 if the value in register A less 
+than value of register MBR </p>
+<p dir="ltr" align="left">; so next command to be executed&nbsp; is found at 
+address 103</p>
+<p dir="ltr" align="left"><b>102 JL 105</b></p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left">&nbsp;</p>
+
+</body>
+
+</html>
