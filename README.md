@@ -97,7 +97,7 @@ Every line starts with the memory address it is loaded to; a line is either a nu
 |---|---|
 | ![Assembler editor with an interrupt example](docs/images/assembler-editor.jpg) | ![Events dialog](docs/images/events-dialog.jpg) |
 
-![Right-click on register PC opens its page in the help](docs/images/context-help.jpg)
+![Right-click on register PC opens its page in the help](docs/images/context-help.png)
 
 ---
 
