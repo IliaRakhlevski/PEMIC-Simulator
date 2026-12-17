@@ -103,6 +103,8 @@ Every line starts with the memory address it is loaded to; a line is either a nu
 
 ## Design
 
+![Architecture: the Windows Forms UI, the compiler, the worker thread that runs fetch, execute and interrupt cycles, and the machine model with registers, ALU, buses, memory, I/O and interrupts](docs/images/overview.png)
+
 | Class / file | Responsibility |
 |---|---|
 | `Computer` (`Computer.cs`) | model of the machine: registers, flags, buses, ports, interrupt register, memory |

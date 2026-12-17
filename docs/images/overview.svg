@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="530" viewBox="0 0 1120 530" font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="aDark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="aCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0e7490"/></marker>
+  </defs>
+
+  <rect width="1120" height="530" fill="#f8fafc"/>
+
+  <!-- ============ Windows Forms UI ============ -->
+  <rect x="20" y="20" width="1080" height="95" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/>
+  <text x="44" y="60" font-size="24" font-weight="700" fill="#0f172a">Windows Forms UI</text>
+  <text x="44" y="88" font-size="16" fill="#475569"><tspan font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#7c2d12">MainFrame</tspan> · UI thread · the machine drawn as live controls</text>
+  <g fill="#ffffff" stroke="#ea580c" stroke-width="2">
+    <rect x="560" y="40" width="170" height="50" rx="10"/>
+    <rect x="740" y="40" width="170" height="50" rx="10"/>
+    <rect x="920" y="40" width="170" height="50" rx="10"/>
+  </g>
+  <g font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#7c2d12" text-anchor="middle">
+    <text x="645" y="71">AssemblerEditor</text>
+    <text x="825" y="71">Events</text>
+    <text x="1005" y="71">Help.chm</text>
+  </g>
+
+  <!-- UI -> Compiler, UI -> Running, Running -> UI -->
+  <g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#aDark)">
+    <line x1="190" y1="117" x2="190" y2="156"/>
+    <line x1="470" y1="117" x2="470" y2="156"/>
+  </g>
+  <line x1="1045" y1="158" x2="1045" y2="119" stroke="#0e7490" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aCyan)"/>
+  <g font-size="14">
+    <text x="200" y="142" fill="#475569">source text</text>
+    <text x="480" y="142" fill="#475569">Run · Pause · New Run</text>
+    <text x="1033" y="142" fill="#0e7490" text-anchor="end"><tspan font-family="Consolas, 'DejaVu Sans Mono', monospace">Control.Invoke</tspan> · every change shown</text>
+  </g>
+
+  <!-- ============ Compiler ============ -->
+  <rect x="20" y="160" width="340" height="100" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="44" y="196" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="20" font-weight="700" fill="#4c1d95">Compiler</text>
+  <text x="44" y="222" font-size="15" fill="#475569">assembly text → CommandLine / DataLine</text>
+  <text x="44" y="244" font-size="15" fill="#475569">20 instructions · errors in the editor</text>
+
+  <!-- ============ Running (worker thread) ============ -->
+  <rect x="400" y="160" width="700" height="100" rx="14" fill="#ecfeff" stroke="#0891b2" stroke-width="2.5"/>
+  <text x="424" y="196" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="20" font-weight="700" fill="#164e63">Running</text>
+  <text x="520" y="196" font-size="16" fill="#0f172a">worker thread</text>
+  <text x="424" y="222" font-size="15" fill="#475569">delay 500–5000 ms per step</text>
+  <text x="424" y="244" font-size="15" fill="#475569">pause: <tspan font-family="Consolas, 'DejaVu Sans Mono', monospace">ManualResetEvent</tspan></text>
+  <g fill="#ffffff" stroke="#0891b2" stroke-width="2">
+    <rect x="690" y="186" width="110" height="48" rx="10"/>
+    <rect x="830" y="186" width="110" height="48" rx="10"/>
+    <rect x="970" y="186" width="110" height="48" rx="10"/>
+  </g>
+  <g font-size="16" font-weight="600" fill="#164e63" text-anchor="middle">
+    <text x="745" y="216">Fetch</text>
+    <text x="885" y="216">Execute</text>
+    <text x="1025" y="216">Interrupt</text>
+  </g>
+  <g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#aDark)">
+    <line x1="802" y1="210" x2="826" y2="210"/>
+    <line x1="942" y1="210" x2="966" y2="210"/>
+  </g>
+
+  <!-- Compiler -> memory, Running -> machine -->
+  <g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#aDark)">
+    <path d="M190,262 L190,282 L865,282 L865,317"/>
+    <line x1="1045" y1="262" x2="1045" y2="317"/>
+  </g>
+  <text x="520" y="274" font-size="14" fill="#475569">loads the program into memory</text>
+  <text x="1033" y="306" font-size="14" fill="#475569" text-anchor="end">every micro-operation</text>
+
+  <!-- ============ Machine model ============ -->
+  <rect x="20" y="320" width="1080" height="120" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+  <text x="44" y="364" font-size="24" font-weight="700" fill="#0f172a">Machine model</text>
+  <text x="44" y="390" font-size="16" fill="#475569"><tspan font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#1e3a8a">Computer</tspan> · no UI code</text>
+  <text x="44" y="414" font-size="16" fill="#475569">two's complement words</text>
+
+  <g fill="#ffffff" stroke="#1d4ed8" stroke-width="2">
+    <rect x="300" y="340" width="150" height="85" rx="10"/>
+    <rect x="460" y="340" width="150" height="85" rx="10"/>
+    <rect x="620" y="340" width="150" height="85" rx="10"/>
+    <rect x="790" y="340" width="150" height="85" rx="10"/>
+    <rect x="950" y="340" width="140" height="85" rx="10"/>
+  </g>
+  <g text-anchor="middle">
+    <g font-size="17" font-weight="700" fill="#1e3a8a">
+      <text x="375" y="367">CPU registers</text>
+      <text x="535" y="367">ALU</text>
+      <text x="695" y="367">Buses</text>
+      <text x="865" y="367">Memory</text>
+      <text x="1020" y="367">I/O · INT</text>
+    </g>
+    <g font-size="14" fill="#475569">
+      <text x="375" y="390">A · MBR · PC · MAR</text>
+      <text x="375" y="410">X · IR · E/F</text>
+      <text x="535" y="390">bit-level, 24 bits</text>
+      <text x="535" y="410">Z · O · C · S flags</text>
+      <text x="695" y="390">R/W · Address</text>
+      <text x="695" y="410">Data</text>
+      <text x="865" y="390">32768 × 24 bits</text>
+      <text x="865" y="410">program + data</text>
+      <text x="1020" y="390">4 ports × 8 bits</text>
+      <text x="1020" y="410">256 interrupts</text>
+    </g>
+  </g>
+
+  <!-- ============ Bottom row ============ -->
+  <rect x="20" y="460" width="530" height="50" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="44" y="491" font-size="16" fill="#1e293b"><tspan font-weight="700">Platform</tspan><tspan dx="14">C# 3.0 · .NET Framework 3.5 · Windows Forms</tspan></text>
+
+  <rect x="570" y="460" width="530" height="50" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="594" y="491" font-size="16" fill="#1e293b"><tspan font-weight="700">Help &amp; Release</tspan><tspan dx="14">context help on right-click · v1.0 build</tspan></text>
+</svg>
