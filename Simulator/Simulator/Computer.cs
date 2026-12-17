@@ -237,7 +237,7 @@ namespace Simulator
 
         public void Reset(ushort from, ushort to)
         {
-            for (int i = from; i < to; i++)
+            for (int i = from; i <= to; i++)
             {
                 memcells[i].Reset();
             }
@@ -336,7 +336,7 @@ namespace Simulator
             C = d_a.GetBits()[23];
 
             // set sign flag
-            S = Result.GetBits()[Result.sign_bit - 1];
+            S = Result.GetBits()[Result.sign_bit];
 
         }
 
@@ -365,7 +365,7 @@ namespace Simulator
             C = 0;
 
             // set sign flag
-            S = Result.GetBits()[Result.sign_bit - 1];
+            S = Result.GetBits()[Result.sign_bit];
 
         }
 
@@ -394,7 +394,7 @@ namespace Simulator
             C = 0;
 
             // set sign flag
-            S = Result.GetBits()[Result.sign_bit - 1];
+            S = Result.GetBits()[Result.sign_bit];
 
         }
 
@@ -449,7 +449,7 @@ namespace Simulator
             C = carry;
 
             // set sign flag
-            S = Result.GetBits()[Result.sign_bit - 1];
+            S = Result.GetBits()[Result.sign_bit];
 
         }
 
@@ -515,7 +515,7 @@ namespace Simulator
             C = carry;
 
             // set sign flag
-            S = Result.GetBits()[Result.sign_bit - 1];
+            S = Result.GetBits()[Result.sign_bit];
 
         }
 

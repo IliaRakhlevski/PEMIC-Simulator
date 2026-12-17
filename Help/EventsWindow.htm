@@ -1,0 +1,69 @@
+<html dir="ltr">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>Events dialog box</title>
+</head>
+
+<body>
+
+<p align="left"><u><b><font size="4" face="Arial">Events dialog box</font></b></u></p>
+<p align="left"><font face="Arial">It is used to set events and their parameters.</font></p>
+<p align="left">&nbsp;</p>
+<p align="left"><img border="0" src="events_dlg.jpg" width="293" height="421"></p>
+<p align="left">&nbsp;</p>
+<p align="left"><font face="Arial"><u><b>Events</b></u></font></p>
+<p align="left"><font face="Arial">Exist 2 kind of events:</font></p>
+<p align="left"><font face="Arial">1)&nbsp; Interrupts. </font> </p>
+<p align="left"><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; There are option to invoke up to 4 
+interrupts in time.</font></p>
+<p align="left"><font face="Arial">In order to set an interrupt check a checkbox of some interrupt</font></p>
+<p align="left"><font face="Arial">in dialog box and assign its code, it means an address in 
+<a href="MainMemory.htm">main 
+memory</a></font></p>
+<p align="left"><font face="Arial">where is found address of procedure that processes this 
+interrupt. For example:</font></p>
+<p align="left"><font face="Arial">In the picture 1st&nbsp; interrupt is checked and its value is 2. It 
+means:</font></p>
+<p align="left"><font face="Arial">When this interrupt will be invoked a bit of register 
+<a href="RegisterINT.htm">INT</a> with 
+index 2 will be</font></p>
+<p align="left"><font face="Arial">set to 1. During processing of this interrupt computer will set 
+this bit to 0,</font></p>
+<p align="left"><font face="Arial">turn to address 2 of <a href="MainMemory.htm">main memory</a>, a value that stored in this 
+address is start address</font></p>
+<p align="left"><font face="Arial">of interrupt procedure.</font></p>
+<p align="left"><font face="Arial"><u><b>Important!</b></u> User must care about writing of 
+interrupt procedure, ending with  
+</font> </p>
+<p align="left"><font face="Arial">command <a href="commandIRET.htm">IRET</a>.&nbsp; Also user must set 
+a start address of interrupt procedure to  
+</font> </p>
+<p align="left"><font face="Arial">chosen address&nbsp; (interrupt code, in out case is 2).</font></p>
+<p align="left">&nbsp;</p>
+<p align="left"><font face="Arial">2)&nbsp; Port value.</font></p>
+<p align="left"><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; Here a user can set value to some 
+port(s).</font></p>
+<p align="left"><font face="Arial">In order to set value to some port check its checkbox and assign some value: 0 - 255.</font></p>
+<p align="left">&nbsp;</p>
+<p align="left"><font face="Arial"><u><b>Invoking of events</b></u></font></p>
+<p align="left"><font face="Arial">After settings of events in dialog box click on &quot;OK&quot; button to 
+save them.</font></p>
+<p align="left"><font face="Arial">In order to invoke these events during running of program click 
+on </font> </p>
+<p align="left"><font face="Arial">the button &quot;Set Events&quot; in <a href="ControlPanel.htm">Control 
+Panel</a> of main window of program.</font></p>
+<p align="left"><font face="Arial"><u><b>Important!</b></u>&nbsp; It is natural in real computers that 
+exist interrupts that process</font></p>
+<p align="left"><font face="Arial">values when they come to some I/O ports. So you can combine 
+interrupts</font></p>
+<p align="left"><font face="Arial">and input to some ports, like in our example. Also see
+<a href="example7.htm">Example 7</a> .</font></p>
+<p align="left">&nbsp;</p>
+<p align="left">&nbsp;</p>
+<p align="left">&nbsp;</p>
+
+</body>
+
+</html>

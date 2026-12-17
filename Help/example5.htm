@@ -1,0 +1,79 @@
+<html dir="ltr">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>100</title>
+</head>
+
+<body>
+
+<font SIZE="2">
+<p><font face="Arial">;</font></font><font face="Arial">&nbsp; Example of using 
+JG command and interrupt.</font></p>
+<p><font face="Arial">;&nbsp; Main program perform looping till value from 
+address</font></p>
+<p><font face="Arial">;&nbsp; 99 is grater than value from address 98. During 
+executing</font></p>
+<p><font face="Arial">;&nbsp; of interrupt procedure value from address 99 is 
+copied to</font></p>
+<p><font face="Arial">;&nbsp; address 98. So when performing returns to main 
+program</font></p>
+<p><font face="Arial">;&nbsp; the values in both addresses are equal the program 
+goes</font></p>
+<p><font face="Arial">;&nbsp; out from the loop - end of program</font></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<font SIZE="2"></font>
+<p><font face="Arial">;&nbsp; start address of the program</font></p>
+<p><b><font face="Arial">100</font></b></p>
+<p><font face="Arial">;&nbsp; number assembly lines (commands and data) in 
+program</font></p>
+<p><b><font face="Arial">11</font></b></p>
+<font SIZE="2">
+<p>&nbsp;</p>
+</font>
+<p><font face="Arial">; address interrupt procedure with code 1</font></p>
+<p><b><font face="Arial">1 105</font></b></p>
+<p><font face="Arial">;&nbsp; data</font></p>
+<p><b><font face="Arial">98 0</font></b></p>
+<p><b><font face="Arial">99 1</font></b></p>
+<p><font face="Arial">;&nbsp; load number 1 from address 99 to register A</font></p>
+<p><b><font face="Arial">100 LDA 99</font></b></p>
+<p><font face="Arial">;&nbsp; compare value of register A with value 0 from 
+address 98</font></p>
+<p><b><font face="Arial">101 CMP 98</font></b></p>
+<p><font face="Arial">;&nbsp; jump if value of register A is grater then value 
+from address 98</font></p>
+<p><font face="Arial">;&nbsp; otherwise go to address 103 - end of program</font></p>
+<p><b><font face="Arial">102 JG 100</font></b></p>
+<font SIZE="2">
+<p>&nbsp;</p>
+</font>
+<p><font face="Arial">; interrupt procedure</font></p>
+<p><font face="Arial">; during executing of the procedure CPU uses register A</font></p>
+<p><font face="Arial">; so we need to save value of register A in order to 
+return it</font></p>
+<p><font face="Arial">; after executing of the procedure. We store it at address 
+103</font></p>
+<p><b><font face="Arial">105 STA 103</font></b></p>
+<p><font face="Arial">;&nbsp; load value from address 99 to register A</font></p>
+<p><b><font face="Arial">106 LDA 99</font></b></p>
+<p><font face="Arial">;&nbsp; copy value from register A to address 98</font></p>
+<p><b><font face="Arial">107 STA 98</font></b></p>
+<p><font face="Arial">;&nbsp; return saved value of register A</font></p>
+<p><b><font face="Arial">108 LDA&nbsp; 103</font></b></p>
+<p><font face="Arial">;&nbsp; return to main program</font></p>
+<p><b><font face="Arial">109 IRET</font></b></p>
+<p>&nbsp;</p>
+<p><font face="Arial">In order to create interrupt from main window go to</font></p>
+<p><font face="Arial">&quot;Events&quot; item in main menu. Set values:</font></p>
+<p><img border="0" src="ex_int.jpg" width="292" height="423"></p>
+<p><font face="Arial">Press &quot;OK&quot; button.</font></p>
+<p><font face="Arial">During running of the program invoke the interrupt by 
+pressing</font></p>
+<p><font face="Arial">&quot;Set Events&quot; button in main window.</font></p>
+
+</body>
+
+</html>

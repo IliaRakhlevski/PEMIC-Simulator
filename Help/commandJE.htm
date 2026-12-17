@@ -1,0 +1,45 @@
+<html dir="rtl">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>Command JE</title>
+</head>
+
+<body>
+
+<p dir="ltr" align="left"><u><b><font size="4">Command </font></b>
+<font size="4"><b>JE</b></font></u></p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><u><b>Description</b></u>:</p>
+<p dir="ltr" align="left">It is used after command&nbsp;
+<a href="commandCMP.htm">CMP</a>.</p>
+<p dir="ltr" align="left">Performs jumping to address given by parameter,</p>
+<p dir="ltr" align="left">&nbsp;if values in registers <a href="RegisterA.htm">A</a> and
+<a href="RegisterMBR.htm">MBR</a> are equal. </p>
+<p dir="ltr" align="left">In 
+this case&nbsp; flag Z = 1 (register <a href="RegisterSW.htm">SW</a>).</p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><u><b>Parameters:</b></u></p>
+<p dir="ltr" align="left">1st - destination address&nbsp; to jump to.</p>
+<p dir="ltr" align="left">Values:&nbsp; 0 - 32767.</p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left"><u><b>Examples</b></u>:</p>
+<p dir="ltr" align="left"><b>98&nbsp; 1000</b></p>
+<p dir="ltr" align="left"><b>99&nbsp; 1000</b></p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p dir="ltr" align="left">;&nbsp; loading of value from address 99&nbsp; - 1000 
+- to register A</p>
+<p dir="ltr" align="left"><b>100 LDA 98</b></p>
+<p dir="ltr" align="left">; comparing of value from register A with value from 
+address 99 (direct addressing mode) - 1000</p>
+<p dir="ltr" align="left"><b>101 CMP 99</b></p>
+<p dir="ltr" align="left">; jump to address 103 if the values are equal, in this 
+case they are equal so next command </p>
+<p dir="ltr" align="left">; to be executed&nbsp; is found at address 103</p>
+<p dir="ltr" align="left"><b>102 JE 105</b></p>
+<p dir="ltr" align="left">&nbsp;</p>
+
+</body>
+
+</html>

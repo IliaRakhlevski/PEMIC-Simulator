@@ -1,0 +1,67 @@
+<html dir="ltr">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>100</title>
+</head>
+
+<body>
+
+<p><font face="Arial">;&nbsp; Example of array creation.</font></p>
+<p><font face="Arial">;&nbsp; The program creates an array of 10 number: 
+1,2,3,4.... ,10</font></p>
+<p><font face="Arial">;&nbsp; starts from address 111 and till address 120</font></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><font face="Arial">;&nbsp; start address of the program</font></p>
+<p><b><font face="Arial">100</font></b></p>
+<p><font face="Arial">;&nbsp; number assembly lines (commands and data) in program</font></p>
+<p><b><font face="Arial">15</font></b></p>
+<p>&nbsp;</p>
+<p><font face="Arial">;&nbsp; constant value is used to increment values stored 
+at addresses 95 and 96</font></p>
+<p><b><font face="Arial">94 1</font></b></p>
+<p><font face="Arial">;&nbsp; value (incremented in each iteration) stored in 
+array</font></p>
+<p><b><font face="Arial">95 0</font></b></p>
+<p><font face="Arial">;&nbsp; next free address in memory for new value storage</font></p>
+<p><b><font face="Arial">96 111</font></b></p>
+<p><font face="Arial">;&nbsp; constant value, the loop stops when value stored 
+at address 95 reaches this value</font></p>
+<p><b><font face="Arial">97 10</font></b></p>
+<p>&nbsp;</p>
+<p><font face="Arial">;&nbsp; load to register X value 111 from address 96 - 
+start address of array</font></p>
+<p><b><font face="Arial">100 LDX 96</font></b></p>
+<p><font face="Arial">;&nbsp; load to register A value 0 from address 95 </font>
+</p>
+<p><b><font face="Arial">101 LDA 95 </font></b></p>
+<p><font face="Arial">;&nbsp; add value of register A and value 1 from address 
+94, store result in register A</font></p>
+<p><font face="Arial">;&nbsp; in real - increment value of register A</font></p>
+<p><b><font face="Arial">102 ADD 94</font></b></p>
+<p><font face="Arial">;&nbsp; compare result of previous command with 10 - value 
+stored at address 97</font></p>
+<p><b><font face="Arial">103 CMP 97</font></b></p>
+<p><font face="Arial">;&nbsp; if value of register A is greater jump to address 
+120 - end of program</font></p>
+<p><b><font face="Arial">104 JG 120</font></b></p>
+<p><font face="Arial">;&nbsp; store value of register A at address pointed by 
+register X - </font></p>
+<p><font face="Arial">;&nbsp; value of register X is this address</font></p>
+<p><b><font face="Arial">105 STA 1 0</font></b></p>
+<p><font face="Arial">;&nbsp; store value of register A at address 95</font></p>
+<p><b><font face="Arial">106 STA 95</font></b></p>
+<p><font face="Arial">;&nbsp; next three commands increment value stored at 
+address 96 - </font></p>
+<p><font face="Arial">;&nbsp; next cell in memory to store next value of array</font></p>
+<p><b><font face="Arial">107 LDA 96</font></b></p>
+<p><b><font face="Arial">108 ADD 94</font></b></p>
+<p><b><font face="Arial">109 STA 96</font></b></p>
+<p><font face="Arial">;&nbsp; jump to address 100 for new iteration</font></p>
+<p><b><font face="Arial">110 JMP 100</font></b></p>
+
+</body>
+
+</html>

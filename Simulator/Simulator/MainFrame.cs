@@ -22,6 +22,9 @@ namespace Simulator
     // delegate for enable/disable of UI user controls
     public delegate void ChangeUserObjectHandler(bool val);
 
+    // delegate for changing background color of a control
+    public delegate void ChangeColorHandler(Control control, Color color);
+
     // delegate for changing values of INT list control
     public delegate void ChangeIntListObjectHandler(UInt16 val, string text);
 
@@ -37,6 +40,9 @@ namespace Simulator
         public Running run;                            //  object performing running of assembly code
         Thread RunThread;                              //  object that creates thread performing 
                                                        //  running of previous object 'run'
+
+        // help file is looked up next to the executable, not in the current directory
+        static readonly string HelpFile = System.IO.Path.Combine(Application.StartupPath, "Help.chm");
 
         // these variables contain values coming from 'Events' dialog box
         public byte int1, int2, int3, int4, port0, port1, port2, port3;
@@ -1131,7 +1137,20 @@ namespace Simulator
         }
 
 
-        // enable/disable fast run check box
+        // change background color of a control;
+        // safe to call from the running thread
+        public void SetColor(Control control, Color color)
+        {
+            if (control.InvokeRequired)
+            {
+                control.Invoke(new ChangeColorHandler(SetColor), control, color);
+                return;
+            }
+            control.BackColor = color;
+        }
+
+
+        // add line to report (output) list box
         public void Add_Line_To_Report(string value)
         {
 
@@ -1241,14 +1260,14 @@ namespace Simulator
             {
                 InitRunThread();
                 SetControlsEnable(false);
-                RunThread.Resume();
-                buttonRunStop.Text = "Pause";
                 run.state = RunState.Run; // resume running
+                run.PauseEvent.Set();
+                buttonRunStop.Text = "Pause";
             }
             else if (run.state == RunState.Run)  // running some program
             {
                 SetControlsEnable(true);
-                RunThread.Suspend();
+                run.PauseEvent.Reset();   // the thread stops at its next step
                 run.state = RunState.Pause; // pause running
                 buttonRunStop.Text = "Run";
             }
@@ -1258,7 +1277,8 @@ namespace Simulator
                 SetControlsEnable(false);
                 RunThread = null;
                 RunThread = new Thread(run.RunProgram);
-                RunThread.Start();                
+                RunThread.IsBackground = true;  // must not keep the process alive
+                RunThread.Start();
                 buttonRunStop.Text = "Pause";
             }
 
@@ -1273,16 +1293,22 @@ namespace Simulator
         // this function is invoked when main frame is closed
         private void MainFrame_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (run.state == RunState.Pause)
-                RunThread.Resume();
-            if (run.state != RunState.Stop)
+            StopRunThread();
+        }
+
+        // stop the running thread (running or paused) and wait for its end;
+        // the UI thread keeps processing messages while waiting, because the
+        // running thread updates the UI with Control.Invoke and would block otherwise
+        void StopRunThread()
+        {
+            if (RunThread == null) return;
+
+            run.IfClose = true;
+            run.PauseEvent.Set();   // release the thread if it is paused
+            while (RunThread.IsAlive)
             {
-                run.IfClose = true;
-                while (true)
-                {
-                    if (run.state == RunState.Stop) break;
-                    else Thread.Sleep(0);
-                }
+                Application.DoEvents();
+                Thread.Sleep(10);
             }
             RunThread = null;
         }
@@ -1405,17 +1431,7 @@ namespace Simulator
         // stop running of assembly code (if runs), reset all the values and colors
         void NewRun()
         {
-           
-            if (run.state == RunState.Run)
-            {
-                run.IfClose = true;
-                while (true)
-                {
-                    if (run.state == RunState.Stop) break;
-                    else Thread.Sleep(0);
-                }
-            }
-            RunThread = null;
+            StopRunThread();   // running or paused
 
             run.state = RunState.Stop;
 
@@ -1565,20 +1581,20 @@ namespace Simulator
 
         private void helpToolStripMenuItem_Click(object sender, EventArgs e)
         {
-             Help.ShowHelp(this, "Help.chm", HelpNavigator.Topic,"Title.htm");
+             Help.ShowHelp(this, HelpFile, HelpNavigator.Topic,"Title.htm");
         }
 
         private void labelRegA_MouseClick(object sender, MouseEventArgs e)
         {
             if(e.Button == MouseButtons.Right)
-                Help.ShowHelp(this, "Help.chm", HelpNavigator.Topic, "RegisterA.htm");
+                Help.ShowHelp(this, HelpFile, HelpNavigator.Topic, "RegisterA.htm");
         }
 
         private void listViewMemory_MouseClick(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
             {
-                Help.ShowHelp(this, "Help.chm", HelpNavigator.Topic, "MainMemory.htm");
+                Help.ShowHelp(this, HelpFile, HelpNavigator.Topic, "MainMemory.htm");
 
             }
             else
@@ -1604,7 +1620,7 @@ namespace Simulator
         private void labelRegMBR_MouseClick(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
-                Help.ShowHelp(this, "Help.chm", HelpNavigator.Topic, "RegisterMBR.htm");
+                Help.ShowHelp(this, HelpFile, HelpNavigator.Topic, "RegisterMBR.htm");
         }
 
         
@@ -1612,31 +1628,31 @@ namespace Simulator
         private void panelALU_MouseClick(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
-                Help.ShowHelp(this, "Help.chm", HelpNavigator.Topic, "ALU.htm");
+                Help.ShowHelp(this, HelpFile, HelpNavigator.Topic, "ALU.htm");
         }
 
         private void labelRegPC_MouseClick(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
-                Help.ShowHelp(this, "Help.chm", HelpNavigator.Topic, "RegisterPC.htm");
+                Help.ShowHelp(this, HelpFile, HelpNavigator.Topic, "RegisterPC.htm");
         }
 
         private void labelRegMAR_MouseClick(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
-                Help.ShowHelp(this, "Help.chm", HelpNavigator.Topic, "RegisterMAR.htm");
+                Help.ShowHelp(this, HelpFile, HelpNavigator.Topic, "RegisterMAR.htm");
         }
 
         private void labelRegX_MouseClick(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
-                Help.ShowHelp(this, "Help.chm", HelpNavigator.Topic, "RegisterX.htm");
+                Help.ShowHelp(this, HelpFile, HelpNavigator.Topic, "RegisterX.htm");
         }
 
         private void labelRegICODE_MouseClick(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
-                Help.ShowHelp(this, "Help.chm", HelpNavigator.Topic, "RegisterICODE.htm");
+                Help.ShowHelp(this, HelpFile, HelpNavigator.Topic, "RegisterICODE.htm");
         }
 
         private void labelRegABin_MouseClick(object sender, MouseEventArgs e)
@@ -1657,13 +1673,13 @@ namespace Simulator
         private void listViewINT_MouseClick(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
-                Help.ShowHelp(this, "Help.chm", HelpNavigator.Topic, "RegisterINT.htm");
+                Help.ShowHelp(this, HelpFile, HelpNavigator.Topic, "RegisterINT.htm");
         }
 
         private void labelRegE_MouseClick(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
-                Help.ShowHelp(this, "Help.chm", HelpNavigator.Topic, "RegisterEF.htm");
+                Help.ShowHelp(this, HelpFile, HelpNavigator.Topic, "RegisterEF.htm");
         }
 
         private void labelRegF_MouseClick(object sender, MouseEventArgs e)
@@ -1674,7 +1690,7 @@ namespace Simulator
         private void labelRegM_MouseClick(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
-                Help.ShowHelp(this, "Help.chm", HelpNavigator.Topic, "RegisterSW.htm");
+                Help.ShowHelp(this, HelpFile, HelpNavigator.Topic, "RegisterSW.htm");
         }
 
         private void labelRegZ_MouseClick(object sender, MouseEventArgs e)
@@ -1700,13 +1716,13 @@ namespace Simulator
         private void panelCPU_MouseClick(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
-                Help.ShowHelp(this, "Help.chm", HelpNavigator.Topic, "CPU.htm");
+                Help.ShowHelp(this, HelpFile, HelpNavigator.Topic, "CPU.htm");
         }
 
         private void labelIRCom_MouseClick(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
-                Help.ShowHelp(this, "Help.chm", HelpNavigator.Topic, "RegisterIR.htm");
+                Help.ShowHelp(this, HelpFile, HelpNavigator.Topic, "RegisterIR.htm");
         }
 
         private void labelIRAm_MouseClick(object sender, MouseEventArgs e)
@@ -1722,7 +1738,7 @@ namespace Simulator
         private void labelRWBusM_MouseClick(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
-                Help.ShowHelp(this, "Help.chm", HelpNavigator.Topic, "Bus.htm");
+                Help.ShowHelp(this, HelpFile, HelpNavigator.Topic, "Bus.htm");
         }
 
         private void labelAddrBusM_MouseClick(object sender, MouseEventArgs e)
@@ -1753,7 +1769,7 @@ namespace Simulator
         private void panelIO_MouseClick(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
-                Help.ShowHelp(this, "Help.chm", HelpNavigator.Topic, "IO.htm");
+                Help.ShowHelp(this, HelpFile, HelpNavigator.Topic, "IO.htm");
         }
 
         private void labelPort0_MouseClick(object sender, MouseEventArgs e)
@@ -1780,13 +1796,13 @@ namespace Simulator
         private void listBoxOutput_MouseDown(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
-                Help.ShowHelp(this, "Help.chm", HelpNavigator.Topic, "ReportWindow.htm");
+                Help.ShowHelp(this, HelpFile, HelpNavigator.Topic, "ReportWindow.htm");
         }
 
         private void ControlPanel_MouseClick(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
-                Help.ShowHelp(this, "Help.chm", HelpNavigator.Topic, "ControlPanel.htm");
+                Help.ShowHelp(this, HelpFile, HelpNavigator.Topic, "ControlPanel.htm");
         }
 
 

@@ -1,0 +1,75 @@
+<html dir="rtl">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>Main Memory</title>
+<style>
+<!--
+div.Section1
+	{page:Section1;}
+span.GramE
+	{}
+-->
+</style>
+</head>
+
+<body>
+
+<p dir="ltr"><u><b><font size="4">Main Memory</font></b></u></p>
+<p dir="ltr">&nbsp;</p>
+<p dir="ltr"><font face="Arial">Size of memory - 32768 cells.</font></p>
+<p dir="ltr"><font face="Arial">Size of cell - 24 bits.</font></p>
+<p dir="ltr"><font face="Arial">Can be edited by user.</font></p>
+<p dir="ltr"><font face="Arial">In main window is displayed as list view in right part of the 
+main window.</font></p>
+<p dir="ltr"><img border="0" src="MainMemory.jpg" width="225" height="152"></p>
+<p dir="ltr"><font face="Arial">Left column contains indexes of the main memory:&nbsp; 0 - 32767.</font></p>
+<p dir="ltr"><font face="Arial">Right column can contain&nbsp; (see picture):</font></p>
+<ul dir="ltr">
+	<li dir="ltr">
+	<p dir="ltr"><font face="Arial">data (some numbers&nbsp; <span class="GramE">from</span>&nbsp; 
+	-8388608&nbsp; to&nbsp; 8388607), example: indexes 97, 98,</font></p></li>
+	<li dir="ltr">
+	<p dir="ltr"><font face="Arial">command, example: indexes 99 - 101,</font></p></li>
+	<li dir="ltr">
+	<p dir="ltr"><font face="Arial">nothing&nbsp; - empty line , example: index 103</font></p></li>
+</ul>
+<p dir="ltr">&nbsp;</p>
+<p dir="ltr"><font face="Arial"><b><u>Operations in main memory</u></b></font></p>
+<p dir="ltr"><font face="Arial">1)&nbsp; Edit single assembly line.</font></p>
+<p dir="ltr"><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; In order to edit some assembly line click 
+(left mouse button) on this line in main 
+memory </font></p>
+<p dir="ltr"><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; list view. You'll get edit dialog box:</font></p>
+<p dir="ltr"><img border="0" src="AssLineEdit.jpg" width="301" height="179"></p>
+<p dir="ltr"><font face="Arial">Enter new line: command or data and click &quot;Compile&quot; button to 
+compile the new line.</font></p>
+<p dir="ltr"><font face="Arial">If compilation succeeded you can add this new line to main memory, 
+click &quot;Add Line&quot;</font></p>
+<p dir="ltr"><font face="Arial">button and the line will be added to chosen index in the main 
+memory list view.</font></p>
+<p dir="ltr">&nbsp;</p>
+<p dir="ltr"><font face="Arial">2)&nbsp; Clear assembly lines.</font></p>
+<p dir="ltr"><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; Choose start and end addresses (indexes in main memory)&nbsp; you 
+want to clear.</font></p>
+<p dir="ltr"><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; Click&nbsp; &quot;Clear Memory&quot; button .</font></p>
+<p dir="ltr"><img border="0" src="addresses.jpg" width="162" height="128"></p>
+<p dir="ltr">&nbsp;</p>
+<p dir="ltr"><font face="Arial">3)&nbsp; Edit several assembly lines.</font></p>
+<p dir="ltr"><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; You can choose several assembly lines in main memory and edit them 
+in <a href="AssemblyEditor.htm">Assembly Editor</a>.</font></p>
+<p dir="ltr"><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; Choose start and end addresses (indexes in main memory)&nbsp; you 
+want to edit, see picture in (2).</font></p>
+<p dir="ltr"><font face="Arial">&nbsp;&nbsp;&nbsp;&nbsp; Click &quot;Edit Code&quot; button. The chosen code will be opened in 
+Assembly Editor.</font></p>
+<p dir="ltr"><img border="0" src="ass_edit.jpg" width="187" height="275"></p>
+<p dir="ltr"><font face="Arial">Here you can edit the code, compile it and load to main memory.</font></p>
+<p dir="ltr"><font face="Arial"><u><b>REMEMBER</b></u>: <a href="AssemblyEditor.htm">Assembly Editor</a> compiles whole program only!</font></p>
+<p dir="ltr"><font face="Arial">So don't forget to enter start address of program and&nbsp; number of 
+program lines.</font></p>
+<p dir="ltr">&nbsp;</p>
+
+</body>
+
+</html>

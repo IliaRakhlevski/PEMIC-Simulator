@@ -1,0 +1,43 @@
+<html dir="ltr">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>New Page 1</title>
+</head>
+
+<body>
+
+<p><font face="Arial">;&nbsp; Example of using indirect addressing mode</font></p>
+<p><font face="Arial">;&nbsp; and register X. The program subtracts a number,</font></p>
+<p><font face="Arial">;&nbsp; stored at address 111 from number, stored at</font></p>
+<p><font face="Arial">;&nbsp; address 110, and stores the result at address 112</font></p>
+<p>&nbsp;</p>
+<p><font face="Arial">;&nbsp; start address of the program</font></p>
+<p><font face="Arial"><b>100</b><br>
+<br>
+;&nbsp; number assembly lines (commands and data) in 
+program</font></p>
+<p><font face="Arial"><b>7</b><br>
+<br>
+;&nbsp; 110 - number, loaded to register X, is used for indirect addressing</font></p>
+<p><font face="Arial"><b>99 110</b><br>
+<br>
+;&nbsp; load number 110 from address 99&nbsp; to register X</font></p>
+<p><b><font face="Arial">100 LDX 99</font></b></p>
+<p><font face="Arial">;&nbsp; load number 300 from address 110 to register A 
+using indirect addressing mode</font></p>
+<p><b><font face="Arial">101 LDA 1 0</font></b></p>
+<p><font face="Arial">;&nbsp; subtract a value, stored at address 111, from 
+value of register A&nbsp; using indirect addressing mode</font></p>
+<p><b><font face="Arial">102 SUB 1 1</font></b></p>
+<p><font face="Arial">;&nbsp; store result of subtraction (100) at address 112 
+using indirect addressing mode</font></p>
+<p><b><font face="Arial">103 STA 1 2</font></b></p>
+<p><font face="Arial">;&nbsp; data for subtraction</font></p>
+<p><b><font face="Arial">110 300</font></b></p>
+<p><b><font face="Arial">111 200</font></b></p>
+
+</body>
+
+</html>

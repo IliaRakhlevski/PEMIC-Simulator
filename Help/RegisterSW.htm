@@ -1,0 +1,57 @@
+<html dir="rtl">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>Register M/Z/O/C/S</title>
+<style>
+<!--
+span.GramE
+	{}
+-->
+</style>
+</head>
+
+<body>
+
+<p dir="ltr" align="left"><u><b><font size="4">Register M/Z/O/C/S&nbsp; (SW)</font></b></u></p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	Length <span class="GramE">-&nbsp; 5</span> bits.&nbsp;</p>
+	<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	Values -&nbsp; 0/1 (each of registers) .</p>
+	<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	Cannot be changed by user.</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	&nbsp;</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	<img border="0" src="RegSW.jpg" width="77" height="45"></p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	It is found in CPU.</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	Meaning of each register:</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	1)&nbsp; M - indicates if some interrupt is executing.</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	2)&nbsp; Z - indicates if result some logic or arithmetic operations is 0.</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	3)&nbsp; O - indicates if exists result overflow. Result of some operation</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (adding, subtracting) is grater&nbsp; than&nbsp; 
+	8388607 (maximal value) or</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; or less than -8388608 (minimal value)&nbsp; 
+	for result register in ALU. </p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	4)&nbsp; C - indicates if exists carry as a result of one of operations:</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; adding, subtracting, comparing, shift.</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	5)&nbsp; S - indicates if result of operation is negative. Sign bit (index 
+	23)</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; of result register of ALU is 1.</p>
+
+</body>
+
+</html>

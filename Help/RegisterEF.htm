@@ -1,0 +1,57 @@
+<html dir="rtl">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>Register E/F</title>
+<style>
+<!--
+span.GramE
+	{}
+-->
+</style>
+</head>
+
+<body>
+
+<p dir="ltr" align="left"><u><b><font size="4">Register E/F</font></b></u></p>
+<p dir="ltr" align="left">&nbsp;</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	Length <span class="GramE">-&nbsp; 2</span> bits.&nbsp;</p>
+	<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	Values -&nbsp; 0/1, 1/0, 0/0 .</p>
+	<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	Cannot be changed by user.</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	&nbsp;</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	<img border="0" src="RegEF.jpg" width="42" height="46"></p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	It is found in CPU.</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	It is used to indicate the cycle of CPU is performing.</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	This register is divided into 2 registers:</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	1)&nbsp; E - execute. </p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	2)&nbsp; F - fetch.</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	<u>Meaning of values</u>:</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	E = 0, F = 1&nbsp; -&nbsp; fetch cycle. Fetching of command</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	from&nbsp; main memory to CPU to be executed.</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	E = 1, F = 0&nbsp; -&nbsp; execution cycle. Executing of command</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	loaded to CPU in previous (fetch) cycle.</p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	E = 0, F = 0&nbsp; -&nbsp; interrupt cycle. </p>
+<p class="MsoNormal" dir="ltr" style="direction: ltr; unicode-bidi: embed; text-align: left">
+	&nbsp;</p>
+	<p dir="ltr" align="left">&nbsp;</p>
+
+</body>
+
+</html>
