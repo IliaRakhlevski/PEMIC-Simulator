@@ -21,7 +21,7 @@ fails to compile; clicking the error highlights the faulty line, the line is fix
 loaded into memory and executed step by step. Right-clicking an element (register PC, the ALU)
 opens its help page. At the end Fast Run finishes the loop and the program stops at `HLT`.
 
-https://github.com/user-attachments/assets/59abea49-42af-43ca-9243-76842e985664
+▶ **[Watch the demo video](docs/media/PEMIC-Simulator-demo.mp4)**
 
 ---
 
