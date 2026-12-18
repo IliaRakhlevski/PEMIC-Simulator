@@ -14,6 +14,15 @@ C#, .NET Framework 3.5, Windows Forms.
 
 ![A counting loop loaded at address 100, paused during the fetch of the first instruction: the command travels from memory over the data bus to register MBR, the current memory cell is marked and the log explains each micro-operation](docs/images/main-window.png)
 
+### Demo
+
+A full session in one take (3.5 min): a commented program is loaded into the Assembly Editor and
+fails to compile; clicking the error highlights the faulty line, the line is fixed and compiled,
+loaded into memory and executed step by step. Right-clicking an element (register PC, the ALU)
+opens its help page. At the end Fast Run finishes the loop and the program stops at `HLT`.
+
+https://github.com/user-attachments/assets/59abea49-42af-43ca-9243-76842e985664
+
 ---
 
 ## Download
