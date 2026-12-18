@@ -1,4 +1,4 @@
-# PEMIC Simulator
+# PEMIC Computer Simulator
 
 A visual simulator of **PEMIC** (Pedagogical Model of Instruction Computer), a teaching model of a
 von Neumann computer used to explain computer structure and assembly language.
