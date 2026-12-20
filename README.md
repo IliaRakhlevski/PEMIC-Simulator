@@ -12,6 +12,12 @@ can follow how an instruction is fetched, decoded and executed.
 B.Sc. final project in Software Engineering, Afeka Academic College, 2008–2009.
 C#, .NET Framework 3.5, Windows Forms.
 
+**Source of the model.** PEMIC is not my design. The machine, its instruction set and its
+assembly language are described in the textbook by Dr. Arie Pikaz, *Computer Organization and
+Programming* (ארגון המחשב ותכנותו, in Hebrew), vol. 1, chapter 3 "Computer Structure",
+pp. 76–167, The Open University of Israel, 1999. The simulator, its assembler, the user interface,
+the figures and the English help are my own work.
+
 ![A counting loop loaded at address 100, paused during the fetch of the first instruction: the command travels from memory over the data bus to register MBR, the current memory cell is marked and the log explains each micro-operation](docs/images/main-window.png)
 
 ### Demo
@@ -34,6 +40,8 @@ Unzip and run `Simulator.exe`; .NET Framework 3.5 must be enabled in Windows Fea
 ---
 
 ## The machine
+
+The machine as defined in the textbook cited above:
 
 | Element | Size | Role |
 |---|---|---|
