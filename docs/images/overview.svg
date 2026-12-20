@@ -108,5 +108,5 @@
   <text x="44" y="491" font-size="16" fill="#1e293b"><tspan font-weight="700">Platform</tspan><tspan dx="14">C# 3.0 · .NET Framework 3.5 · Windows Forms</tspan></text>
 
   <rect x="570" y="460" width="530" height="50" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
-  <text x="594" y="491" font-size="16" fill="#1e293b"><tspan font-weight="700">Help &amp; Release</tspan><tspan dx="14">context help on right-click · v1.0 build</tspan></text>
+  <text x="594" y="491" font-size="16" fill="#1e293b"><tspan font-weight="700">Help &amp; Release</tspan><tspan dx="14">context help on right-click · v1.1 build</tspan></text>
 </svg>
