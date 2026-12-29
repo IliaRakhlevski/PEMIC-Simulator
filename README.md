@@ -12,6 +12,10 @@ can follow how an instruction is fetched, decoded and executed.
 B.Sc. final project in Software Engineering, Afeka Academic College, 2008–2009.
 C#, .NET Framework 3.5, Windows Forms.
 
+> **There is a newer simulator (2026):**
+> [PEMIC Interactive Computer Simulator](https://github.com/IliaRakhlevski/PEMIC-Simulator-CPP), a new program in C++17 and Qt 6.
+> It can also go back step by step, explain why a register holds its value, and show all the values as bits.
+
 **Source of the model.** PEMIC is not my design. The machine, its instruction set and its
 assembly language are described in the textbook by Dr. Arie Pikaz, *Computer Organization and
 Programming* (ארגון המחשב ותכנותו, in Hebrew), vol. 1, chapter 3 "Computer Structure",
